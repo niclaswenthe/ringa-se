@@ -83,7 +83,12 @@
     Rubriken "Pilot abonnemangsdata" i faktagranskningens PR (dag 2) och i
     granskarens Telegram-rapport (dag 3) för december och januari: vilka fält
     ändrades, vilka gick inte att belägga, lagrades något kampanjpris, och
-    stämde stickproven.
+    stämde stickproven. Dessutom (tillagt 2026-11-29, version 2 av väljaren:
+    vardagsfrågor i stället för GB, en fråga i taget, ett besked som kan vara
+    "byt inte"): låt 3–5 personer prova väljaren i mobilen och fråga om
+    beskedet kändes rätt och tryggt. Frågorna bygger på resonemang, inte på
+    besöksdata – Search Console visar bara reserelaterade sökningar eftersom
+    sajten bara rankar på sådana.
   beslutsregel: >
     Två körningar i rad utan sakfel och utan lagrade kampanjpriser: skala
     upp till alla sex operatörer (Tele2, Comviq, Hallon, Vimla tillkommer;

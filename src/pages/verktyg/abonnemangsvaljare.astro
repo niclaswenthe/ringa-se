@@ -1,132 +1,216 @@
 ---
 // PILOT (2026-11-29): abonnemangsväljare – "vilket abonnemang passar MIG".
-// Jämför endast Tre och Telia tills piloten utvärderats (se
-// agents/uppfoljning.yml). Därför noindex + utanför sitemap + inte i menyn.
-// All data bäddas in vid build ur src/data/abonnemang.json – inga anrop i
-// drift, inga cookies. Priser visas som "från cirka X kr", aldrig exakta.
+// Version 2: frågar om vardagen i stället för specifikationer (GB, prisspann),
+// en fråga i taget med stora svarsytor, och ETT besked – som kan vara "byt
+// inte" om besökaren redan har ett bra pris. Jämför endast Tre och Telia tills
+// piloten utvärderats (se agents/uppfoljning.yml). Därför noindex + utanför
+// sitemap + inte i menyn. All data bäddas in vid build ur
+// src/data/abonnemang.json – inga anrop i drift, inga cookies.
 import GuideLayout from "../../layouts/GuideLayout.astro";
 import AffiliateButton from "../../components/AffiliateButton.astro";
 import data from "../../data/abonnemang.json";
 
 const factChecked = data.updated;
 const valjarData = { operatorer: data.operatorer };
+
+const fragor = [
+  {
+    id: "stor",
+    fraga: "Vad stör dig mest med ditt abonnemang i dag?",
+    val: [
+      ["pris", "Det kostar för mycket"],
+      ["surf", "Surfen tar slut innan månaden är slut"],
+      ["utland", "Det blir dyrt när jag reser"],
+      ["inget", "Inget särskilt – jag vill bara se om jag kan få bättre"],
+    ],
+  },
+  {
+    id: "surf",
+    fraga: "Hur använder du mobilen när du inte är på wifi?",
+    val: [
+      ["lite", "Mest samtal, meddelanden och kartor"],
+      ["mellan", "Sociala medier och musik, ibland en video"],
+      ["mycket", "Video och streaming – ofta och överallt"],
+    ],
+  },
+  {
+    id: "resor",
+    fraga: "Hur ofta reser du utanför EU?",
+    val: [
+      ["sallan", "Sällan eller aldrig"],
+      ["ibland", "Ungefär en gång om året"],
+      ["ofta", "Flera gånger om året"],
+    ],
+  },
+  {
+    id: "vem",
+    fraga: "Vem ska ha abonnemanget?",
+    val: [
+      ["jag", "Bara jag"],
+      ["ung", "Bara jag – och jag är under 28 år eller student"],
+      ["tva", "Jag och en person till"],
+      ["fler", "Jag och två eller fler"],
+    ],
+  },
+  {
+    id: "betalar",
+    fraga: "Ungefär vad betalar du i dag i månaden?",
+    hjalp: "Räkna ihop alla abonnemang som ska ingå. Ett ungefärligt svar räcker.",
+    val: [
+      ["0-200", "Under 200 kr"],
+      ["200-300", "200–300 kr"],
+      ["300-450", "300–450 kr"],
+      ["450-700", "450–700 kr"],
+      ["700-9999", "Mer än 700 kr"],
+      ["vetej", "Vet inte"],
+    ],
+  },
+];
 ---
 
 <GuideLayout
   title="Vilket mobilabonnemang passar dig? (pilot)"
-  description="Svara på fem frågor och se vilket abonnemang som passar din surf, dina resor och din familj – med öppet beräkningsunderlag."
+  description="Fem enkla frågor om hur du använder mobilen – och ett ärligt besked, även när beskedet är att du inte ska byta."
   h1="Vilket mobilabonnemang passar dig?"
   hasAffiliateLinks={true}
   factChecked={factChecked}
   noindex={true}
 >
+  <p>
+    Fem korta frågor om hur du använder mobilen. Du får ett besked – och har du
+    redan ett bra pris säger vi det.
+  </p>
   <p class="notis">
     <strong>Pilotversion.</strong> Väljaren jämför än så länge bara Tre och
-    Telia. Fler operatörer läggs till när vi sett att datan går att hålla
-    korrekt varje månad. Priserna är ordinarie priser – tillfälliga kampanjer
-    räknas inte med.
+    Telia, med ordinarie priser. Tillfälliga kampanjer räknas inte med.
   </p>
 
-  <div class="tool-form">
-    <label for="v-surf">Hur mycket surfar du på mobilen?</label>
-    <select id="v-surf">
-      <option value="">Välj …</option>
-      <option value="lite">Lite – mest wifi, under 10 GB i månaden</option>
-      <option value="mellan">Mellan – 10 till 30 GB i månaden</option>
-      <option value="mycket">Mycket – vill inte behöva tänka på det</option>
-    </select>
+  <div class="valjare" id="valjare">
+    <p class="steg-raknare" id="steg-raknare" aria-hidden="true"></p>
+    {fragor.map((f, i) => (
+      <section class="steg" data-steg={i} hidden={i !== 0} aria-labelledby={`f-${f.id}`}>
+        <h2 id={`f-${f.id}`} tabindex="-1">
+          <span class="visually-hidden">Fråga {i + 1} av {fragor.length}: </span>
+          {f.fraga}
+        </h2>
+        {f.hjalp && <p class="steg-hjalp">{f.hjalp}</p>}
+        <div class="val-lista">
+          {f.val.map(([varde, text]) => (
+            <button type="button" class="val" data-fraga={f.id} data-varde={varde}>
+              {text}
+            </button>
+          ))}
+        </div>
+        {i > 0 && (
+          <button type="button" class="tillbaka" data-tillbaka>
+            ← Tillbaka
+          </button>
+        )}
+      </section>
+    ))}
 
-    <label for="v-resor">Hur ofta reser du utanför EU?</label>
-    <select id="v-resor">
-      <option value="">Välj …</option>
-      <option value="sallan">Sällan eller aldrig</option>
-      <option value="ibland">Ungefär en gång om året</option>
-      <option value="ofta">Flera gånger om året</option>
-    </select>
+    <section class="steg besked" id="besked" hidden aria-labelledby="besked-rubrik">
+      <h2 id="besked-rubrik" tabindex="-1">Ditt besked</h2>
+      <p class="besked-text" id="besked-text"></p>
+      <p class="besked-forklaring" id="besked-forklaring"></p>
+      <ul class="besked-skal" id="besked-skal"></ul>
 
-    <label for="v-ung">Är du under 28 år eller student?</label>
-    <select id="v-ung">
-      <option value="">Välj …</option>
-      <option value="nej">Nej</option>
-      <option value="ja">Ja</option>
-    </select>
+      <div id="besked-cta" hidden>
+        <div data-cta="tre" hidden>
+          <AffiliateButton partner="tre" text="Se Tres abonnemang" />
+        </div>
+        <div data-cta="telia" hidden>
+          <AffiliateButton partner="telia" text="Se Telias abonnemang" />
+        </div>
+        <p class="cta-upplysning">
+          Tecknar du via annonslänken kan Ringa.se få provision. Det påverkar
+          inte ditt pris och inte beskedet.
+          <a href="/om/sa-tjanar-vi-pengar/">Så finansieras Ringa.se.</a>
+        </p>
+      </div>
 
-    <label for="v-familj">Hur många ska ha abonnemang?</label>
-    <select id="v-familj">
-      <option value="">Välj …</option>
-      <option value="1">Bara jag</option>
-      <option value="2">Två personer</option>
-      <option value="3">Tre personer</option>
-      <option value="4">Fyra eller fler</option>
-    </select>
+      <p class="besked-alternativ" id="besked-alternativ"></p>
 
-    <label for="v-bindning">Går det bra med 24 månaders bindningstid?</label>
-    <select id="v-bindning">
-      <option value="">Välj …</option>
-      <option value="ok">Ja, om det blir billigare</option>
-      <option value="nej">Nej, jag vill kunna byta när jag vill</option>
-    </select>
-  </div>
+      <div class="trygg">
+        <h3>Bra att veta om du byter</h3>
+        <ul>
+          <li>
+            Du behåller ditt nummer. Den gamla operatören får inte ta betalt för
+            att numret flyttas.
+            (<a href="https://pts.se/internet-och-telefoni/telefonnummer-och-adressering/nummerportabilitet-och-sparrtjanster/">PTS</a>)
+          </li>
+          <li>
+            Har du bindningstid kvar betalar du resten av den. Kolla det innan
+            du byter.
+          </li>
+          <li>
+            Se till att det gamla abonnemanget faktiskt avslutas, så att du inte
+            får betala för två.
+            (<a href="https://telekomradgivarna.se/en/sa-funkar-det/switching-mobile-operator-and-transferring-your-number/">Telekområdgivarna</a>)
+          </li>
+          <li>
+            Tecknar du på nätet har du 14 dagars ångerrätt. I butik finns ingen
+            lagstadgad ångerrätt.
+            (<a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_sv.htm">Your Europe</a>)
+          </li>
+        </ul>
+      </div>
 
-  <div id="v-resultat" class="tool-result" role="status" hidden>
-    <p class="verdict" id="v-rubrik"></p>
-    <ol id="v-lista"></ol>
-    <p id="v-underlag" class="fact-checked"></p>
-  </div>
-  {/* Annonsknapparna ligger utanför live-regionen och visas för de
-      operatörer som finns i resultatet. */}
-  <div id="v-cta" hidden>
-    <p class="cta-upplysning">
-      Om du tecknar via annonslänkarna kan Ringa.se få provision – det
-      påverkar inte ditt pris och inte ordningen ovan.
-      <a href="/om/sa-tjanar-vi-pengar/">Så finansieras Ringa.se.</a>
-    </p>
-    <div data-cta="tre" hidden>
-      <AffiliateButton partner="tre" text="Se Tres abonnemang" />
-    </div>
-    <div data-cta="telia" hidden>
-      <AffiliateButton partner="telia" text="Se Telias abonnemang" />
-    </div>
+      <button type="button" class="tillbaka" id="borja-om">↺ Börja om</button>
+    </section>
   </div>
 
   <noscript>
     <p class="notis">
-      Väljaren kräver JavaScript. Kortversionen: reser du ofta utanför EU
-      väger Tres 3Världen tungt; är du under 28 år ger Telia 50 kr i månaden i
-      rabatt.
+      Väljaren kräver JavaScript. Kortversionen: reser du ofta utanför EU väger
+      Tres 3Världen tungt; är du under 28 år ger Telia 50 kr i månaden i rabatt
+      på de större abonnemangen.
     </p>
   </noscript>
 
   <h2>Så räknar väljaren</h2>
   <p>
-    För varje operatör väljs det billigaste abonnemanget som räcker för din
-    surf, med eller utan bindningstid enligt ditt svar. Rabatter för unga och
-    kostnaden för extra användare räknas in. Reser du utanför EU räknas också
-    värdet av inkluderade länder: en vecka utanför EU med vanligt dagspris
-    kostar ofta 600–900 kr, så ett abonnemang där resmålen ingår är värt runt
-    50 kr i månaden för den som reser en gång om året och runt 150 kr för den
-    som reser flera gånger. Det värdet dras av i jämförelsen men inte i det
-    pris som visas.
+    Vi frågar om hur du använder mobilen i stället för hur många gigabyte du
+    behöver – det vet de flesta inte. Svaren översätts så här: samtal och kartor
+    räcker med det minsta abonnemanget, sociala medier och musik med minst
+    20 GB, och streaming överallt med obegränsad surf. Säger du att surfen tar
+    slut räknar vi med ett steg mer.
   </p>
   <p>
-    Har du redan ett abonnemang som fungerar är det ofta billigast att stanna
-    kvar – ett byte lönar sig främst när bindningstiden gått ut. Mer om
-    villkoren utomlands finns i
+    För varje operatör väljs det billigaste abonnemanget som räcker, och
+    rabatter för unga och extra användare räknas in. Reser du utanför EU väger
+    vi också in om resmålen ingår: en vecka utanför EU med vanligt dagspris
+    kostar ofta 600–900 kr, så vi räknar ett sådant abonnemang som värt cirka
+    50 kr i månaden för den som reser en gång om året och cirka 150 kr för den
+    som reser flera gånger. Det är en uppskattning, och den påverkar bara
+    ordningen – inte priset som visas.
+  </p>
+  <p>
+    Till sist jämförs resultatet med vad du betalar i dag. Betalar du redan
+    mindre säger vi det. Mer om villkoren utomlands finns i
     <a href="/guider/basta-abonnemang-resa/">guiden om abonnemang för resenärer</a>.
   </p>
 
   <script is:inline define:vars={{ valjarData }}>
     const ops = valjarData.operatorer;
-    const ids = ["v-surf", "v-resor", "v-ung", "v-familj", "v-bindning"];
-    const els = ids.map((id) => document.getElementById(id));
-    const resultat = document.getElementById("v-resultat");
-    const rubrik = document.getElementById("v-rubrik");
-    const lista = document.getElementById("v-lista");
-    const underlag = document.getElementById("v-underlag");
-    const cta = document.getElementById("v-cta");
+    const steg = Array.from(document.querySelectorAll(".steg[data-steg]"));
+    const besked = document.getElementById("besked");
+    const raknare = document.getElementById("steg-raknare");
+    const svar = {};
+    let aktuellt = 0;
 
     const RESEVARDE = { sallan: 0, ibland: 50, ofta: 150 };
-    const cirka = (kr) => "från cirka " + Math.round(kr / 10) * 10 + " kr/mån";
+    const avrunda = (kr) => Math.round(kr / 10) * 10;
+    const cirka = (kr) => "cirka " + avrunda(kr) + " kr/mån";
+    const SURFNIVA = ["lite", "mellan", "mycket"];
+
+    function visa(i) {
+      steg.forEach((s, j) => (s.hidden = j !== i));
+      besked.hidden = true;
+      aktuellt = i;
+      raknare.textContent = "Fråga " + (i + 1) + " av " + steg.length;
+      raknare.hidden = false;
+    }
 
     function racker(ab, surf) {
       const gb = ab.surf_gb === null ? Infinity : ab.surf_gb;
@@ -135,99 +219,277 @@ const valjarData = { operatorer: data.operatorer };
       return gb === Infinity;
     }
 
-    function berakna(op, svar) {
+    function berakna(op, s) {
+      const extra = s.vem === "tva" ? 1 : s.vem === "fler" ? 2 : 0;
+      // Telias extra användare kräver Obegränsad Plus, som inte finns i
+      // datan. Räkna inte på det hellre än att visa ett felaktigt pris.
+      if (extra > 0 && op.id === "telia") return { op, ejBerakningsbar: true };
+
       const kandidater = op.abonnemang
-        .filter((ab) => racker(ab, svar.surf))
+        .filter((ab) => racker(ab, s.surf))
         .map((ab) => {
-          const pris =
-            svar.bindning === "ok"
-              ? ab.pris_bindning_24 ?? ab.pris_utan_bindning
-              : ab.pris_utan_bindning;
-          return { ab, pris };
+          const priser = [ab.pris_utan_bindning, ab.pris_bindning_24].filter(
+            (p) => p !== null && p !== undefined
+          );
+          if (priser.length === 0) return null;
+          const pris = Math.min(...priser);
+          const bindning = pris !== ab.pris_utan_bindning;
+          return { ab, pris, bindning };
         })
-        .filter((k) => k.pris !== null && k.pris !== undefined)
+        .filter(Boolean)
         .sort((a, b) => a.pris - b.pris);
       if (kandidater.length === 0) return null;
 
-      const { ab, pris } = kandidater[0];
+      const { ab, pris, bindning } = kandidater[0];
       const skal = [];
       let total = pris;
-      skal.push(ab.namn + " " + cirka(pris).replace("från ", ""));
+      skal.push(
+        (ab.surf_gb === null ? "Obegränsad surf" : ab.namn + " surf i månaden") +
+          (bindning ? ", med 24 månaders bindningstid" : ", utan bindningstid")
+      );
 
       const r = op.rabatter;
       const stor = ab.surf_gb === null || ab.surf_gb >= 20;
-      if (svar.ung === "ja" && r.ungdom && stor) {
+      if (s.vem === "ung" && r.ungdom && stor) {
         total -= r.ungdom;
-        skal.push("rabatt för dig under 28 år eller student: " + r.ungdom + " kr/mån");
+        skal.push(r.ungdom + " kr rabatt i månaden för dig under 28 år eller student");
       }
-
-      const extra = Number(svar.familj) - 1;
       if (extra > 0) {
-        if (op.id === "telia") {
-          skal.push(
-            "obs: Telias extra användare kräver Obegränsad Plus, som inte ingår i piloten – familjepriset kan bli högre"
-          );
-          total += extra * r.familj_extra_anvandare;
-        } else {
-          total += extra * r.familj_extra_anvandare;
-          skal.push(extra + " extra användare som delar surfen");
-        }
-      }
-
-      const resebonus = op.resor.utanfor_eu_poang >= 3 ? RESEVARDE[svar.resor] : 0;
-      if (svar.resor !== "sallan") {
+        total += extra * r.familj_extra_anvandare;
         skal.push(
-          op.resor.utanfor_eu_poang >= 3
-            ? op.resor.utanfor_eu.split(":")[0] + " – flera resmål utanför EU till samma pris som hemma"
-            : "resor utanför EU kostar extra – dagspris eller resepaket"
+          (extra === 1 ? "En extra användare" : extra + " extra användare") +
+            " som delar surfen" + (s.vem === "fler" ? " (räknat på tre personer)" : "")
         );
       }
-      return { op, ab, total, jamfor: total - resebonus, skal };
-    }
 
-    function uppdatera() {
-      const v = els.map((e) => e.value);
-      if (v.some((x) => !x)) {
-        resultat.hidden = true;
-        cta.hidden = true;
-        return;
+      const ingar = op.resor.utanfor_eu_poang >= 3;
+      if (s.resor !== "sallan" || s.stor === "utland") {
+        skal.push(
+          ingar
+            ? "Över 100 länder utanför EU ingår, bland annat USA, Turkiet och Thailand"
+            : "Resor utanför EU kostar extra – dagspris eller resepaket"
+        );
       }
-      const svar = { surf: v[0], resor: v[1], ung: v[2], familj: v[3], bindning: v[4] };
-      const res = ops.map((op) => berakna(op, svar)).filter(Boolean);
-      res.sort((a, b) => a.jamfor - b.jamfor);
-
-      resultat.hidden = false;
-      cta.hidden = res.length === 0;
-      cta.querySelectorAll("[data-cta]").forEach((d) => {
-        d.hidden = !res.some((x) => x.op.partner === d.dataset.cta);
-      });
-
-      setTimeout(() => {
-        lista.textContent = "";
-        if (res.length === 0) {
-          rubrik.textContent =
-            "Inget av pilotens abonnemang matchar – prova att tillåta bindningstid.";
-          underlag.textContent = "";
-          return;
-        }
-        rubrik.textContent = "Bäst för dig: " + res[0].op.namn + " " + res[0].ab.namn;
-        res.forEach((x) => {
-          const li = document.createElement("li");
-          const s = document.createElement("strong");
-          s.textContent = x.op.namn + " " + x.ab.namn + " – " + cirka(x.total) + " totalt";
-          li.appendChild(s);
-          const p = document.createElement("span");
-          p.textContent = " (" + x.skal.join("; ") + ")";
-          li.appendChild(p);
-          lista.appendChild(li);
-        });
-        underlag.textContent =
-          "Ordinarie priser, uppdaterade " +
-          valjarData.operatorer[0].verified +
-          ". Kampanjpriser räknas inte med – kolla aktuellt pris hos operatören.";
-      }, 60);
+      let resevarde = ingar ? RESEVARDE[s.resor] : 0;
+      if (ingar && s.stor === "utland") resevarde = Math.max(resevarde, 50);
+      return { op, ab, total, jamfor: total - resevarde, skal };
     }
 
-    els.forEach((e) => e.addEventListener("change", uppdatera));
+    function li(text) {
+      const e = document.createElement("li");
+      e.textContent = text;
+      return e;
+    }
+
+    function visaBesked() {
+      const s = Object.assign({}, svar);
+      if (s.stor === "surf") {
+        s.surf = SURFNIVA[Math.min(SURFNIVA.indexOf(s.surf) + 1, 2)];
+      }
+      const alla = ops.map((op) => berakna(op, s)).filter(Boolean);
+      const res = alla.filter((x) => !x.ejBerakningsbar).sort((a, b) => a.jamfor - b.jamfor);
+      const ej = alla.filter((x) => x.ejBerakningsbar);
+
+      steg.forEach((st) => (st.hidden = true));
+      raknare.hidden = true;
+      besked.hidden = false;
+
+      const huvud = document.getElementById("besked-text");
+      const forkl = document.getElementById("besked-forklaring");
+      const text = {
+        set textContent(t) {
+          const i = t.search(/[.–] /);
+          huvud.textContent = i > 0 ? t.slice(0, i + 1).replace(/ –$/, ".") : t;
+          forkl.textContent = i > 0 ? t.slice(i + 2) : "";
+        },
+      };
+      const skal = document.getElementById("besked-skal");
+      const alt = document.getElementById("besked-alternativ");
+      const cta = document.getElementById("besked-cta");
+      skal.textContent = "";
+      alt.textContent = "";
+
+      if (res.length === 0) {
+        text.textContent =
+          "Inget av abonnemangen i piloten passar dina svar. Behåll det du har tills vi jämför fler operatörer.";
+        cta.hidden = true;
+      } else {
+        const b = res[0];
+        const namn = b.op.namn + " " + b.ab.namn;
+        let stanna = false;
+        if (s.betalar && s.betalar !== "vetej") {
+          const [lag, hog] = s.betalar.split("-").map(Number);
+          if (b.total >= hog) {
+            stanna = true;
+            if (s.stor === "surf" || s.stor === "utland") {
+              text.textContent =
+                "Du betalar redan lite. " +
+                (s.stor === "surf" ? "Mer surf" : "Bättre villkor utomlands") +
+                " kostar mer än i dag – bäst av de jämförda är " + namn + ", " +
+                cirka(b.total) + ".";
+              alt.textContent =
+                "Är priset viktigast kan du stanna kvar. Fråga gärna din operatör vad " +
+                (s.stor === "surf" ? "ett större surfpaket" : "deras resepaket") + " kostar först.";
+            } else {
+              text.textContent =
+                "Byt inte. Du betalar redan mindre än det bästa vi hittar (" +
+                namn + ", " + cirka(b.total) + ").";
+              alt.textContent =
+                "Ring gärna din operatör och fråga om de har ett bättre pris – det fungerar ofta.";
+            }
+          } else if (b.total >= lag) {
+            text.textContent =
+              namn + " passar dig bäst av de jämförda, " + cirka(b.total) +
+              ". Det är ungefär vad du betalar i dag, så byt bara om villkoren nedan är bättre än dina nuvarande.";
+          } else {
+            text.textContent =
+              namn + " passar dig bäst av de jämförda, " + cirka(b.total) +
+              ". Det kan bli runt " + avrunda(lag - b.total) + " kr billigare i månaden än i dag – eller mer.";
+          }
+        } else {
+          text.textContent =
+            namn + " passar dig bäst av de jämförda, " + cirka(b.total) + ".";
+        }
+        b.skal.forEach((t) => skal.appendChild(li(t)));
+
+        if (!stanna && res[1]) {
+          alt.textContent =
+            "Näst bäst: " + res[1].op.namn + " " + res[1].ab.namn + ", " + cirka(res[1].total) + ".";
+        }
+        if (ej.length) {
+          alt.textContent +=
+            (alt.textContent ? " " : "") +
+            ej.map((x) => x.op.namn).join(" och ") +
+            " finns inte med i jämförelsen för flera användare än, eftersom deras familjepris kräver ett abonnemang som piloten inte omfattar.";
+        }
+        cta.hidden = stanna && s.stor !== "surf" && s.stor !== "utland";
+        cta.querySelectorAll("[data-cta]").forEach((d) => {
+          d.hidden = d.dataset.cta !== b.op.partner;
+        });
+      }
+      document.getElementById("besked-rubrik").focus();
+    }
+
+    document.querySelectorAll(".val").forEach((knapp) => {
+      knapp.addEventListener("click", () => {
+        svar[knapp.dataset.fraga] = knapp.dataset.varde;
+        if (aktuellt + 1 < steg.length) {
+          visa(aktuellt + 1);
+          steg[aktuellt].querySelector("h2").focus();
+        } else {
+          visaBesked();
+        }
+      });
+    });
+    document.querySelectorAll("[data-tillbaka]").forEach((k) =>
+      k.addEventListener("click", () => {
+        visa(aktuellt - 1);
+        steg[aktuellt].querySelector("h2").focus();
+      })
+    );
+    document.getElementById("borja-om").addEventListener("click", () => {
+      Object.keys(svar).forEach((k) => delete svar[k]);
+      visa(0);
+      steg[0].querySelector("h2").focus();
+    });
+    visa(0);
   </script>
 </GuideLayout>
+
+<style>
+  .valjare {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg-soft);
+    padding: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .steg-raknare {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  .steg h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .steg h2:focus {
+    outline: none;
+  }
+  .steg-hjalp {
+    margin: -0.25rem 0 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .val-lista {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .val {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.85rem 1.1rem;
+    font: inherit;
+    font-size: 1.1rem;
+    text-align: left;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .val:hover {
+    border-color: var(--color-accent);
+    background: var(--color-lightblue);
+  }
+  .tillbaka {
+    margin-top: 1rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.25rem;
+    font: inherit;
+    color: var(--color-accent);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .besked-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .besked-forklaring {
+    margin-top: -0.5rem;
+  }
+  .besked-skal li {
+    margin: 0.35rem 0;
+  }
+  .trygg {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+  .trygg h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+  }
+  .trygg li {
+    margin: 0.4rem 0;
+    font-size: 0.95rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

@@ -576,3 +576,21 @@
   file: src/pages/guider/ringa-utomlands.astro
   source: "https://www.consilium.europa.eu/en/press/press-releases/2025/07/25/eu-mobile-roaming-benefits-extended-to-moldova-and-ukraine-as-of-2026/"
   verified: "2026-11"
+
+# --- Abonnemangsväljaren, rutan "Bra att veta om du byter" (tillagt 2026-11-29) ---
+- claim: "Vid operatörsbyte behåller du ditt mobilnummer, och den gamla operatören får inte ta betalt för att numret flyttas"
+  file: src/pages/verktyg/abonnemangsvaljare.astro
+  source: "https://pts.se/internet-och-telefoni/telefonnummer-och-adressering/nummerportabilitet-och-sparrtjanster/"
+  verified: "2026-11"
+- claim: "Har du bindningstid kvar betalar du resten av den när du byter operatör"
+  file: src/pages/verktyg/abonnemangsvaljare.astro
+  source: "https://www.konsumentverket.se/fragor-och-svar/2813976/saga-upp-abonnemang-med-bindningstid/"
+  verified: "2026-11"
+- claim: "Du behöver själv se till att det gamla abonnemanget avslutas vid operatörsbyte, annars kan du få betala för två"
+  file: src/pages/verktyg/abonnemangsvaljare.astro
+  source: "https://telekomradgivarna.se/en/sa-funkar-det/switching-mobile-operator-and-transferring-your-number/"
+  verified: "2026-11"
+- claim: "Abonnemang tecknade på nätet har 14 dagars ångerrätt; köp i butik har ingen lagstadgad ångerrätt"
+  file: src/pages/verktyg/abonnemangsvaljare.astro
+  source: "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_sv.htm"
+  verified: "2026-11"
