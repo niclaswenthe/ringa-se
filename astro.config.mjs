@@ -7,5 +7,6 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://ringa.se",
   trailingSlash: "always",
+  compressHTML: false,
   integrations: [sitemap()],
 });
