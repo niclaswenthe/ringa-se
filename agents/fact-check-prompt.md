@@ -46,9 +46,15 @@ räcker en rimlighetsbedömning.
    - Kalkylatorns kostnadsspann i `src/data/roaming-costs.json` – sajtens
      centrala prisdatakälla (spannen ska täcka aktuella dygnspaket- och
      eSIM-priser; en ändring där slår igenom i kalkylatorn vid build).
-   - Att partnerlänkarna i `src/config/partners.ts` svarar (HTTP-status 200
-     efter redirects). Rapportera döda länkar i PR-beskrivningen – men ändra
-     ALDRIG själva filen.
+   - Att partnerlänkarna i `src/config/partners.ts` fungerar. **Följ ALDRIG
+     spårningslänken hela vägen** – varje sådan hämtning registreras som ett
+     riktigt annonsklick hos Adtraction och Impact, vilket förstör den
+     klickstatistik Niclas fattar beslut på (upptäckt 2026-11-29: samtliga
+     fyra klick i Adtraction visade sig vara agentens egna länkkontroller).
+     Kontrollera i stället destinationen direkt: plocka ut mål-URL:en ur
+     `deepLinks`-parametern `&url=` respektive partnerns kända landningssida
+     och hämta den utan spårningsparametrar. Rapportera döda destinationer i
+     PR-beskrivningen – men ändra ALDRIG `partners.ts`.
 3. **Läs `agents/uppfoljning.yml`** – registret över beslut som ska granskas
    om vid ett bestämt datum. Är en posts `granskas`-månad innevarande månad
    eller tidigare, återge posten i PR-beskrivningen under rubriken
