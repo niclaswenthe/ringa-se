@@ -1,0 +1,233 @@
+---
+// PILOT (2026-11-29): abonnemangsväljare – "vilket abonnemang passar MIG".
+// Jämför endast Tre och Telia tills piloten utvärderats (se
+// agents/uppfoljning.yml). Därför noindex + utanför sitemap + inte i menyn.
+// All data bäddas in vid build ur src/data/abonnemang.json – inga anrop i
+// drift, inga cookies. Priser visas som "från cirka X kr", aldrig exakta.
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import AffiliateButton from "../../components/AffiliateButton.astro";
+import data from "../../data/abonnemang.json";
+
+const factChecked = data.updated;
+const valjarData = { operatorer: data.operatorer };
+---
+
+<GuideLayout
+  title="Vilket mobilabonnemang passar dig? (pilot)"
+  description="Svara på fem frågor och se vilket abonnemang som passar din surf, dina resor och din familj – med öppet beräkningsunderlag."
+  h1="Vilket mobilabonnemang passar dig?"
+  hasAffiliateLinks={true}
+  factChecked={factChecked}
+  noindex={true}
+>
+  <p class="notis">
+    <strong>Pilotversion.</strong> Väljaren jämför än så länge bara Tre och
+    Telia. Fler operatörer läggs till när vi sett att datan går att hålla
+    korrekt varje månad. Priserna är ordinarie priser – tillfälliga kampanjer
+    räknas inte med.
+  </p>
+
+  <div class="tool-form">
+    <label for="v-surf">Hur mycket surfar du på mobilen?</label>
+    <select id="v-surf">
+      <option value="">Välj …</option>
+      <option value="lite">Lite – mest wifi, under 10 GB i månaden</option>
+      <option value="mellan">Mellan – 10 till 30 GB i månaden</option>
+      <option value="mycket">Mycket – vill inte behöva tänka på det</option>
+    </select>
+
+    <label for="v-resor">Hur ofta reser du utanför EU?</label>
+    <select id="v-resor">
+      <option value="">Välj …</option>
+      <option value="sallan">Sällan eller aldrig</option>
+      <option value="ibland">Ungefär en gång om året</option>
+      <option value="ofta">Flera gånger om året</option>
+    </select>
+
+    <label for="v-ung">Är du under 28 år eller student?</label>
+    <select id="v-ung">
+      <option value="">Välj …</option>
+      <option value="nej">Nej</option>
+      <option value="ja">Ja</option>
+    </select>
+
+    <label for="v-familj">Hur många ska ha abonnemang?</label>
+    <select id="v-familj">
+      <option value="">Välj …</option>
+      <option value="1">Bara jag</option>
+      <option value="2">Två personer</option>
+      <option value="3">Tre personer</option>
+      <option value="4">Fyra eller fler</option>
+    </select>
+
+    <label for="v-bindning">Går det bra med 24 månaders bindningstid?</label>
+    <select id="v-bindning">
+      <option value="">Välj …</option>
+      <option value="ok">Ja, om det blir billigare</option>
+      <option value="nej">Nej, jag vill kunna byta när jag vill</option>
+    </select>
+  </div>
+
+  <div id="v-resultat" class="tool-result" role="status" hidden>
+    <p class="verdict" id="v-rubrik"></p>
+    <ol id="v-lista"></ol>
+    <p id="v-underlag" class="fact-checked"></p>
+  </div>
+  {/* Annonsknapparna ligger utanför live-regionen och visas för de
+      operatörer som finns i resultatet. */}
+  <div id="v-cta" hidden>
+    <p class="cta-upplysning">
+      Om du tecknar via annonslänkarna kan Ringa.se få provision – det
+      påverkar inte ditt pris och inte ordningen ovan.
+      <a href="/om/sa-tjanar-vi-pengar/">Så finansieras Ringa.se.</a>
+    </p>
+    <div data-cta="tre" hidden>
+      <AffiliateButton partner="tre" text="Se Tres abonnemang" />
+    </div>
+    <div data-cta="telia" hidden>
+      <AffiliateButton partner="telia" text="Se Telias abonnemang" />
+    </div>
+  </div>
+
+  <noscript>
+    <p class="notis">
+      Väljaren kräver JavaScript. Kortversionen: reser du ofta utanför EU
+      väger Tres 3Världen tungt; är du under 28 år ger Telia 50 kr i månaden i
+      rabatt.
+    </p>
+  </noscript>
+
+  <h2>Så räknar väljaren</h2>
+  <p>
+    För varje operatör väljs det billigaste abonnemanget som räcker för din
+    surf, med eller utan bindningstid enligt ditt svar. Rabatter för unga och
+    kostnaden för extra användare räknas in. Reser du utanför EU räknas också
+    värdet av inkluderade länder: en vecka utanför EU med vanligt dagspris
+    kostar ofta 600–900 kr, så ett abonnemang där resmålen ingår är värt runt
+    50 kr i månaden för den som reser en gång om året och runt 150 kr för den
+    som reser flera gånger. Det värdet dras av i jämförelsen men inte i det
+    pris som visas.
+  </p>
+  <p>
+    Har du redan ett abonnemang som fungerar är det ofta billigast att stanna
+    kvar – ett byte lönar sig främst när bindningstiden gått ut. Mer om
+    villkoren utomlands finns i
+    <a href="/guider/basta-abonnemang-resa/">guiden om abonnemang för resenärer</a>.
+  </p>
+
+  <script is:inline define:vars={{ valjarData }}>
+    const ops = valjarData.operatorer;
+    const ids = ["v-surf", "v-resor", "v-ung", "v-familj", "v-bindning"];
+    const els = ids.map((id) => document.getElementById(id));
+    const resultat = document.getElementById("v-resultat");
+    const rubrik = document.getElementById("v-rubrik");
+    const lista = document.getElementById("v-lista");
+    const underlag = document.getElementById("v-underlag");
+    const cta = document.getElementById("v-cta");
+
+    const RESEVARDE = { sallan: 0, ibland: 50, ofta: 150 };
+    const cirka = (kr) => "från cirka " + Math.round(kr / 10) * 10 + " kr/mån";
+
+    function racker(ab, surf) {
+      const gb = ab.surf_gb === null ? Infinity : ab.surf_gb;
+      if (surf === "lite") return true;
+      if (surf === "mellan") return gb >= 20;
+      return gb === Infinity;
+    }
+
+    function berakna(op, svar) {
+      const kandidater = op.abonnemang
+        .filter((ab) => racker(ab, svar.surf))
+        .map((ab) => {
+          const pris =
+            svar.bindning === "ok"
+              ? ab.pris_bindning_24 ?? ab.pris_utan_bindning
+              : ab.pris_utan_bindning;
+          return { ab, pris };
+        })
+        .filter((k) => k.pris !== null && k.pris !== undefined)
+        .sort((a, b) => a.pris - b.pris);
+      if (kandidater.length === 0) return null;
+
+      const { ab, pris } = kandidater[0];
+      const skal = [];
+      let total = pris;
+      skal.push(ab.namn + " " + cirka(pris).replace("från ", ""));
+
+      const r = op.rabatter;
+      const stor = ab.surf_gb === null || ab.surf_gb >= 20;
+      if (svar.ung === "ja" && r.ungdom && stor) {
+        total -= r.ungdom;
+        skal.push("rabatt för dig under 28 år eller student: " + r.ungdom + " kr/mån");
+      }
+
+      const extra = Number(svar.familj) - 1;
+      if (extra > 0) {
+        if (op.id === "telia") {
+          skal.push(
+            "obs: Telias extra användare kräver Obegränsad Plus, som inte ingår i piloten – familjepriset kan bli högre"
+          );
+          total += extra * r.familj_extra_anvandare;
+        } else {
+          total += extra * r.familj_extra_anvandare;
+          skal.push(extra + " extra användare som delar surfen");
+        }
+      }
+
+      const resebonus = op.resor.utanfor_eu_poang >= 3 ? RESEVARDE[svar.resor] : 0;
+      if (svar.resor !== "sallan") {
+        skal.push(
+          op.resor.utanfor_eu_poang >= 3
+            ? op.resor.utanfor_eu.split(":")[0] + " – flera resmål utanför EU till samma pris som hemma"
+            : "resor utanför EU kostar extra – dagspris eller resepaket"
+        );
+      }
+      return { op, ab, total, jamfor: total - resebonus, skal };
+    }
+
+    function uppdatera() {
+      const v = els.map((e) => e.value);
+      if (v.some((x) => !x)) {
+        resultat.hidden = true;
+        cta.hidden = true;
+        return;
+      }
+      const svar = { surf: v[0], resor: v[1], ung: v[2], familj: v[3], bindning: v[4] };
+      const res = ops.map((op) => berakna(op, svar)).filter(Boolean);
+      res.sort((a, b) => a.jamfor - b.jamfor);
+
+      resultat.hidden = false;
+      cta.hidden = res.length === 0;
+      cta.querySelectorAll("[data-cta]").forEach((d) => {
+        d.hidden = !res.some((x) => x.op.partner === d.dataset.cta);
+      });
+
+      setTimeout(() => {
+        lista.textContent = "";
+        if (res.length === 0) {
+          rubrik.textContent =
+            "Inget av pilotens abonnemang matchar – prova att tillåta bindningstid.";
+          underlag.textContent = "";
+          return;
+        }
+        rubrik.textContent = "Bäst för dig: " + res[0].op.namn + " " + res[0].ab.namn;
+        res.forEach((x) => {
+          const li = document.createElement("li");
+          const s = document.createElement("strong");
+          s.textContent = x.op.namn + " " + x.ab.namn + " – " + cirka(x.total) + " totalt";
+          li.appendChild(s);
+          const p = document.createElement("span");
+          p.textContent = " (" + x.skal.join("; ") + ")";
+          li.appendChild(p);
+          lista.appendChild(li);
+        });
+        underlag.textContent =
+          "Ordinarie priser, uppdaterade " +
+          valjarData.operatorer[0].verified +
+          ". Kampanjpriser räknas inte med – kolla aktuellt pris hos operatören.";
+      }, 60);
+    }
+
+    els.forEach((e) => e.addEventListener("change", uppdatera));
+  </script>
+</GuideLayout>

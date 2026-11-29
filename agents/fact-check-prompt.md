@@ -40,6 +40,26 @@ räcker en rimlighetsbedömning.
      ett sådant faktum på en landssida måste beskedet på resmålsväljaren
      ändras i samma PR, annars säger sajten två olika saker. Beskeden har
      inga egna poster i `claims.yml` – de följer landssidornas.
+   - **PILOT: `src/data/abonnemang.json`** (tillagd 2026-11-29) – strukturerad
+     abonnemangsdata för Tre och Telia, som driver abonnemangsväljaren.
+     Piloten ska avgöra om datan går att hålla korrekt varje månad, så var
+     extra noggrann och redovisa resultatet i en egen rubrik i
+     PR-beskrivningen: "Pilot abonnemangsdata".
+     - Verifiera varje abonnemangs surfmängd och **ordinarie** pris (med och
+       utan bindning), rabatter (ungdom, senior, familj, samlingsrabatt) och
+       reseuppgifterna mot `pris_kalla` respektive `resor.kalla`.
+     - **Lagra ALDRIG kampanjpriser.** Står det "Black Week", "halva
+       priset", "rabatten gäller i X månader", "tidigare pris" eller
+       liknande: använd ordinarie-/därefter-priset. Hittar du inte ordinarie
+       pris – sätt `null` och förklara i `pris_not`.
+     - **Gissa aldrig.** Okänd eller ej belagd uppgift = `null` med förklaring
+       i motsvarande `*_not`-fält. Ett tomt fält är ett korrekt svar; ett
+       gissat är ett fel.
+     - Nya abonnemang hos Tre/Telia läggs till, nedlagda tas bort. Lägg INTE
+       till fler operatörer – det beslutar Niclas efter piloten.
+     - Uppdatera `verified` per operatör och `updated` i filen.
+     - Redovisa i PR:en: vilka fält som ändrades, vilka som inte gick att
+       belägga, och om något var svårt att läsa (JS-rendering, botskydd).
    - eSIM-stödet i `src/data/esim-devices.json` (stickprov: nya modeller som
      lanserats sedan senaste körningen läggs till, felaktiga poster rättas).
    - EU:s roamingregler och beloppsgränser.
@@ -87,6 +107,7 @@ räcker en rimlighetsbedömning.
   eller skriptlogik)
 - `agents/claims.yml`
 - `src/data/esim-devices.json`
+- `src/data/abonnemang.json` (pilot)
 - `src/data/roaming-costs.json` (spannen och `updated`-fältet)
 
 Du får ALDRIG ändra: `src/components/**` (AdDisclosure, AffiliateButton,

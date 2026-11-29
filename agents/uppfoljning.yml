@@ -66,3 +66,29 @@
     kortnotis om att EU-taken höjts. Har inget ändrats i februari: flytta fram
     granskas till 2027-05 och ta bort posten om det fortfarande är oförändrat.
   granskas: "2027-02"
+
+- id: pilot-abonnemangsvaljare
+  beslut: >
+    Pilot startad 2026-11-29 efter Niclas beslut att bygga ut Ringa.se med
+    jämförelse ("vilket abonnemang passar mig") som komplement till
+    reseinnehållet. Strukturerad data för Tre och Telia i
+    src/data/abonnemang.json, väljare på /verktyg/abonnemangsvaljare/ –
+    noindex, utanför sitemap och meny tills piloten utvärderats. Datan lagrar
+    ordinarie priser, aldrig kampanjer, och null i stället för gissningar.
+  risk: >
+    Abonnemangsdata ändras oftare och är mer detaljerad än reseinnehållet.
+    Klarar agenten inte att hålla den korrekt blir väljaren vilseledande –
+    värre än ingen väljare alls, och ett MFL-problem om priser blir fel.
+  underlag: >
+    Rubriken "Pilot abonnemangsdata" i faktagranskningens PR (dag 2) och i
+    granskarens Telegram-rapport (dag 3) för december och januari: vilka fält
+    ändrades, vilka gick inte att belägga, lagrades något kampanjpris, och
+    stämde stickproven.
+  beslutsregel: >
+    Två körningar i rad utan sakfel och utan lagrade kampanjpriser: skala
+    upp till alla sex operatörer (Tele2, Comviq, Hallon, Vimla tillkommer;
+    Telenor tas med utan annonslänk), ta bort noindex, lägg väljaren i menyn
+    och bygg persona-sidor (resenär, familj, ung, pensionär). Fel i en
+    körning: rätta prompten och kör en månad till. Fel båda gångerna:
+    avveckla väljaren och behåll Ringa.se som reseguide.
+  granskas: "2027-01"

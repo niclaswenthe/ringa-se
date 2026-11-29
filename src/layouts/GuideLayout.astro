@@ -27,9 +27,11 @@ interface Props {
   faq?: FaqItem[];
   /** Extra JSON-LD-objekt utöver Article/FAQPage (t.ex. HowTo). */
   extraSchema?: object[];
+  /** Pilotsidor som inte ska indexeras (skickas vidare till BaseLayout). */
+  noindex?: boolean;
 }
 
-const { title, description, h1, hasAffiliateLinks, factChecked, faq, extraSchema = [] } =
+const { title, description, h1, hasAffiliateLinks, factChecked, faq, extraSchema = [], noindex = false } =
   Astro.props;
 
 if (typeof hasAffiliateLinks !== "boolean") {
@@ -95,7 +97,7 @@ const faqSchema =
 const schema = [articleSchema, ...faqSchema, ...extraSchema];
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={title} description={description} schema={schema} noindex={noindex}>
   {hasAffiliateLinks && <AdDisclosure />}
   <article>
     <h1>{h1}</h1>

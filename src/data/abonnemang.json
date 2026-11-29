@@ -1,0 +1,67 @@
+{
+  "_kommentar": "PILOT (2026-11-29): strukturerad abonnemangsdata för abonnemangsväljaren. Endast Tre och Telia tills piloten utvärderats. Regler: (1) lagra ALLTID ordinarie pris, aldrig kampanjpris – kampanjer ändras veckovis och länkas ut; (2) okänd eller ej belagd uppgift = null med förklaring i *_not, aldrig en gissning; (3) varje operatör har källa och verified per fält-grupp. Underhålls månatligen av faktagranskningsagenten. Sidorna visar priser som 'från cirka X kr', aldrig exakta.",
+  "updated": "2026-11",
+  "operatorer": [
+    {
+      "id": "tre",
+      "namn": "Tre",
+      "partner": "tre",
+      "nat": "Tres eget nät",
+      "abonnemang": [
+        { "id": "tre-6", "namn": "6 GB", "surf_gb": 6, "pris_bindning_24": 229, "pris_utan_bindning": null },
+        { "id": "tre-25", "namn": "25 GB", "surf_gb": 25, "pris_bindning_24": 329, "pris_utan_bindning": null },
+        { "id": "tre-obg", "namn": "Obegränsat", "surf_gb": null, "pris_bindning_24": 429, "pris_utan_bindning": 449 }
+      ],
+      "pris_not": "Ordinarie priser med 24 månaders bindning. Pris utan bindning publiceras inte tydligt för 6 och 25 GB; för Obegränsat är 449 kr priset efter bindningstiden. Black Week-priser (199/249/299 kr t.o.m. 30 nov 2026) är medvetet INTE lagrade.",
+      "pris_kalla": "https://www.tre.se/handla/mobilabonnemang",
+      "resor": {
+        "eu_tak_gb": null,
+        "eu_tak_not": "Tre publicerar inte sitt EU-tak (se tabellen i basta-abonnemang-resa).",
+        "utanfor_eu": "3Världen ingår: samma pris som hemma i över 100 länder, bl.a. USA, Turkiet, Thailand och Storbritannien. Obegränsat ger 60 GB/mån i 3Världen-länderna.",
+        "utanfor_eu_poang": 3,
+        "kalla": "https://www.tre.se/handla/tjanster/3varlden"
+      },
+      "rabatter": {
+        "ungdom": null,
+        "ungdom_not": "Ingen ungdoms- eller studentrabatt hittad på tre.se 2026-11-29.",
+        "senior": null,
+        "senior_not": "Ingen seniorrabatt hittad.",
+        "familj_extra_anvandare": 149,
+        "familj_not": "149 kr/mån per extra användare med 24 mån bindning, 169 kr utan. Delar surf med huvudabonnemanget, egna fria samtal och sms. Har huvudabonnemanget 3Världen gäller det även extra användare.",
+        "samlingsrabatt": null
+      },
+      "verified": "2026-11"
+    },
+    {
+      "id": "telia",
+      "namn": "Telia",
+      "partner": "telia",
+      "nat": "Telias eget nät",
+      "abonnemang": [
+        { "id": "telia-10", "namn": "10 GB", "surf_gb": 10, "pris_bindning_24": null, "pris_utan_bindning": 299 },
+        { "id": "telia-20", "namn": "20 GB", "surf_gb": 20, "pris_bindning_24": null, "pris_utan_bindning": 399 },
+        { "id": "telia-obg", "namn": "Obegränsad", "surf_gb": null, "pris_bindning_24": 499, "pris_utan_bindning": 499 }
+      ],
+      "pris_not": "Ordinarie priser. 10 och 20 GB säljs utan bindningstid. Obegränsad kostar 499 kr både med och utan bindning; Obegränsad Plus med streamingtjänster (från 569 kr) är inte med i piloten. Black Week-kampanjen (halva priset i 6 mån) och dubbel surf på 20 GB är medvetet INTE lagrade.",
+      "pris_kalla": "https://www.telia.se/mobilabonnemang",
+      "resor": {
+        "eu_tak_gb": 100,
+        "eu_tak_not": "Upp till 100 GB/mån inom EU/EES.",
+        "utanfor_eu": "Inga länder utanför EU/EES ingår. Dagspris eller surfpaket, eller veckopaketet Semestervecka (fria samtal och sms + 1 GB i 7 dagar) i bl.a. USA, Turkiet, Thailand och Storbritannien.",
+        "utanfor_eu_poang": 1,
+        "kalla": "https://www.telia.se/roaming/eu"
+      },
+      "rabatter": {
+        "ungdom": 50,
+        "ungdom_not": "50 kr/mån för den som är under 28 år eller student, på abonnemang med 20 GB eller mer.",
+        "senior": null,
+        "senior_not": "Telias pensionärssida säljer samma abonnemang till samma pris – ingen seniorrabatt.",
+        "familj_extra_anvandare": 239,
+        "familj_not": "Extra användare 239 kr/mån, kräver huvudabonnemang Obegränsad Plus.",
+        "samlingsrabatt": 100,
+        "samlingsrabatt_not": "100 kr/mån med obegränsad surf + bredband från Telia."
+      },
+      "verified": "2026-11"
+    }
+  ]
+}

@@ -19,7 +19,8 @@ till main. Du ändrar ALDRIG branch protection, workflows eller inställningar.
 1. **Skyddsräckeskontroll.** Hämta diffen (`gh pr diff`). Den får bara röra:
    `src/pages/guider/**`, `src/pages/lander/**`, `src/pages/ordlista/**`,
    `src/pages/verktyg/**`, `src/pages/hitta-esim.astro`, `agents/claims.yml`,
-   `src/data/esim-devices.json`, `src/data/roaming-costs.json`. Rör den något annat – särskilt
+   `src/data/esim-devices.json`, `src/data/roaming-costs.json`,
+   `src/data/abonnemang.json`. Rör den något annat – särskilt
    `src/components/**`, `src/layouts/**`, `src/config/**`, `src/pages/om/**`,
    `.github/**`, `agents/*.md`, `public/**` – mergar du INTE, oavsett hur
    rimlig ändringen ser ut. Kommentera på PR:en vad som stoppade, och ta med
@@ -57,6 +58,15 @@ till main. Du ändrar ALDRIG branch protection, workflows eller inställningar.
 
 En PR som ersatts av en annan (t.ex. en gammal månadsstämpel när en nyare
 finns) stängs med `gh pr close` och en kommentar som pekar på ersättaren.
+
+## Pilot: abonnemangsdata
+
+PR:ar som ändrar `src/data/abonnemang.json` granskas extra hårt: stickprova
+minst två priser per operatör mot operatörens sida och kontrollera att inget
+kampanjpris lagrats (se reglerna i agents/fact-check-prompt.md). Ta alltid med
+en rad i rapporten under rubriken "Pilot abonnemangsdata": höll datan, vad
+var fel, vad gick inte att belägga. Det är underlaget för Niclas beslut om
+väljaren ska byggas ut.
 
 ## Rapporten – skrivs ALLTID
 

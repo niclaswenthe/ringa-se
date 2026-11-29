@@ -13,5 +13,8 @@ export default defineConfig({
   // Upptäckt vid uppgraderingen 5 → 7 (2026-11-29). Vinsten i filstorlek
   // är försumbar; sajten är 760 kB total.
   compressHTML: false,
-  integrations: [sitemap()],
+  // Pilotsidor hålls utanför sitemapen tills de är färdiga (se noindex).
+  integrations: [
+    sitemap({ filter: (page) => !page.includes("/verktyg/abonnemangsvaljare/") }),
+  ],
 });
