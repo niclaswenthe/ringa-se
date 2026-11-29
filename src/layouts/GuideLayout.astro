@@ -2,7 +2,7 @@
 // Sidmall för alla innehållssidor. [KRAV]
 // - hasAffiliateLinks är obligatorisk och saknar defaultvärde: en sida kan
 //   inte råka utelämna annonsmärkningen. true → AdDisclosure renderas överst.
-// - factChecked ("YYYY-MM") renderas som "Senast faktagranskad" under H1 och
+// - factChecked ("YYYY-MM-DD", äldre "YYYY-MM") renderas som "Senast faktagranskad" under H1 och
 //   blir dateModified i Article-schemat (aktualitetssignal för AI/SEO).
 // - faq renderar en FAQ-sektion + statiskt FAQPage-schema (JSON-LD).
 import BaseLayout from "./BaseLayout.astro";
@@ -22,7 +22,7 @@ interface Props {
   h1: string;
   /** Obligatorisk, inget defaultvärde. */
   hasAffiliateLinks: boolean;
-  /** Senast faktagranskad, format "YYYY-MM". */
+  /** Senast faktagranskad, format "YYYY-MM-DD" (äldre sidor "YYYY-MM"). */
   factChecked: string;
   faq?: FaqItem[];
   /** Extra JSON-LD-objekt utöver Article/FAQPage (t.ex. HowTo). */
@@ -39,9 +39,9 @@ if (typeof hasAffiliateLinks !== "boolean") {
     `GuideLayout: sidan ${Astro.url.pathname} saknar obligatorisk prop hasAffiliateLinks`
   );
 }
-if (!/^\d{4}-\d{2}$/.test(factChecked)) {
+if (!/^\d{4}-\d{2}(-\d{2})?$/.test(factChecked)) {
   throw new Error(
-    `GuideLayout: sidan ${Astro.url.pathname} har ogiltigt factChecked-datum: "${factChecked}" (format: YYYY-MM)`
+    `GuideLayout: sidan ${Astro.url.pathname} har ogiltigt factChecked-datum: "${factChecked}" (format: YYYY-MM-DD, äldre sidor YYYY-MM)`
   );
 }
 
@@ -49,8 +49,12 @@ const MONTHS = [
   "januari", "februari", "mars", "april", "maj", "juni",
   "juli", "augusti", "september", "oktober", "november", "december",
 ];
-const [fcYear, fcMonth] = factChecked.split("-").map(Number);
-const factCheckedText = `${MONTHS[fcMonth - 1]} ${fcYear}`;
+// Exakt datum ("29 november 2026") när granskningsdagen är känd; äldre
+// sidor med bara månad visas som "november 2026" tills nästa granskning.
+const [fcYear, fcMonth, fcDay] = factChecked.split("-").map(Number);
+const factCheckedText = fcDay
+  ? `${fcDay} ${MONTHS[fcMonth - 1]} ${fcYear}`
+  : `${MONTHS[fcMonth - 1]} ${fcYear}`;
 
 // Sajtens ursprungliga publiceringsdatum – gäller alla lanseringssidor.
 // Sidor som tillkommer senare kan skicka en egen published-prop.
@@ -63,7 +67,7 @@ const articleSchema = {
   description,
   inLanguage: "sv",
   datePublished: SITE_LAUNCH_DATE,
-  dateModified: `${factChecked}-01`,
+  dateModified: fcDay ? factChecked : `${factChecked}-01`,
   image: new URL("/og-bild.png", Astro.site).href,
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   author: {

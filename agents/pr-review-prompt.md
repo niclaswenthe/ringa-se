@@ -35,7 +35,8 @@ till main. Du ändrar ALDRIG branch protection, workflows eller inställningar.
    - `npm run build` – måste ge 0 errors
    - claims.yml måste vara giltig YAML
    - inga konfliktmarkörer (`<<<<<<<`) i någon fil
-   - `factChecked`-datum följer formatet YYYY-MM
+   - `factChecked`-datum följer formatet YYYY-MM-DD (äldre sidor YYYY-MM
+     godtas) och är inte senare än dagens datum
 4. **Rimlighetskontroll.** Diffen ska stämma med PR-beskrivningen. En PR som
    säger "uppdaterar datum" men också ändrar löptext mergar du inte.
 
@@ -60,6 +61,13 @@ En PR som ersatts av en annan (t.ex. en gammal månadsstämpel när en nyare
 finns) stängs med `gh pr close` och en kommentar som pekar på ersättaren.
 
 ## Pilot: abonnemangsdata
+
+Väljarens data granskas varje vecka av veckokollen (agents/veckokoll-prompt.md,
+branch `fact-check/vecka-<YYYY-MM-DD>`), och du körs direkt efter den. En
+veckokoll-PR som bara flyttar fram datumen i `abonnemang.json` och
+väljarsidan mergar du efter teknisk kontroll – det är så besökaren ser att
+priserna kollats nyligen. Ändrar den ett pris eller en rabatt gäller
+stickprovskravet nedan.
 
 PR:ar som ändrar `src/data/abonnemang.json` granskas extra hårt: stickprova
 minst två priser per operatör mot operatörens sida och kontrollera att inget

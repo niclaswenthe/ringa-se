@@ -94,8 +94,14 @@ räcker en rimlighetsbedömning.
   motivering. Uppdatera samtidigt postens `verified`-datum och vid behov
   `source` i `agents/claims.yml`.
 - **Inga avvikelser** → EN PR (branch `fact-check/stampel-<YYYY-MM>`) som
-  endast uppdaterar `factChecked`-konstanten till innevarande månad
-  (`YYYY-MM`) på de granskade sidorna samt `verified`-datum i claims.yml.
+  endast uppdaterar `factChecked`-konstanten till dagens datum
+  (`YYYY-MM-DD`) på de granskade sidorna samt `verified`-datum i claims.yml.
+
+**Datumformat (från 2026-11-29):** `factChecked` på sidorna och `updated`/
+`verified` i `abonnemang.json` skrivs med exakt dag, `YYYY-MM-DD` – sidan
+visar då "Senast faktagranskad: 29 november 2026". Sätt bara datumet på
+sidor du faktiskt granskat i körningen. `verified` i `claims.yml` behåller
+formatet `YYYY-MM`.
 - **Osäkerhet** → ändra ingenting; beskriv osäkerheten i PR-beskrivningen
   eller en PR-kommentar och be om besked.
 

@@ -1,6 +1,6 @@
 {
   "_kommentar": "PILOT (2026-11-29): strukturerad abonnemangsdata för abonnemangsväljaren. Endast Tre och Telia tills piloten utvärderats. Regler: (1) lagra ALLTID ordinarie pris, aldrig kampanjpris – kampanjer ändras veckovis och länkas ut; (2) okänd eller ej belagd uppgift = null med förklaring i *_not, aldrig en gissning; (3) varje operatör har källa och verified per fält-grupp. Underhålls månatligen av faktagranskningsagenten. Sidorna visar priser som 'från cirka X kr', aldrig exakta.",
-  "updated": "2026-11",
+  "updated": "2026-11-29",
   "operatorer": [
     {
       "id": "tre",
@@ -30,7 +30,7 @@
         "familj_not": "149 kr/mån per extra användare med 24 mån bindning, 169 kr utan. Delar surf med huvudabonnemanget, egna fria samtal och sms. Har huvudabonnemanget 3Världen gäller det även extra användare.",
         "samlingsrabatt": null
       },
-      "verified": "2026-11"
+      "verified": "2026-11-29"
     },
     {
       "id": "telia",
@@ -61,7 +61,7 @@
         "samlingsrabatt": 100,
         "samlingsrabatt_not": "100 kr/mån med obegränsad surf + bredband från Telia."
       },
-      "verified": "2026-11"
+      "verified": "2026-11-29"
     }
   ]
 }
