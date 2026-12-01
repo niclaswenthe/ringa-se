@@ -117,7 +117,7 @@ export const sitePages: PageInfo[] = [
   },
   {
     path: "/om/sa-tjanar-vi-pengar/",
-    title: "Så tjänar Ringa.se pengar",
+    title: "Så finansieras Ringa.se",
     description:
       "Öppen förklaring av affiliatemodellen: vilka nätverk vi samarbetar med och hur omdömen hålls oberoende.",
     section: "om",
