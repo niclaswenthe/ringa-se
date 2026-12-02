@@ -8,11 +8,11 @@
 - claim: "Hallon tillämpar samma villkor i Storbritannien som inom EU/EES – samtal, SMS och surf dras ur den vanliga potten upp till EU-gränsen"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/eu"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Hallon erbjuder eSIM utan extra kostnad, beställs via Mina sidor"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/esim"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "Vimla ingår fri roaming i EU/EES och Storbritannien, med ett månadstak för utlandssurf (fair use)"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://vimla.se/utlandspriser/"
@@ -24,23 +24,23 @@
 - claim: "Comviq ingår fri EU/EES-roaming i de flesta abonnemang"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.comviq.se/hjalp/utland/mobilen-i-utlandet"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Comviq räknar Storbritannien till övriga världen; surf där sker via Resesurf-dagpaket (från cirka 80 kr per dag) eller surfpaket"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.comviq.se/utland/storbritannien"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Comviq erbjuder eSIM som beställs och aktiveras i appen eller på Mitt konto"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.comviq.se/hjalp/mobiltelefoni/kom-igang-med-esim"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "Telenor låter kunder surfa på ordinarie surfpott i Storbritannien utan extra kostnad, medan samtal och SMS kan debiteras separat"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telenor.se/roaming/storbritannien/"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Telia behandlar Storbritannien som utanför EU-villkoren med dagspris eller surfpaket"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telia.se/roaming/storbritannien"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Utlandsvillkor kan skilja sig mellan olika abonnemangsformer hos samma operatör (nyare vs aldre abonnemang, kontantkort vs abonnemang)"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.telenor.se/roaming/storbritannien/"
@@ -109,12 +109,12 @@
 - claim: "eSIM-stödet för OnePlus-modeller stämmer (13 har eSIM i EU; 11/12 variantberoende; Nord-serien utelämnad pga. motstridiga uppgifter)"
   file: src/data/esim-devices.json
   source: "https://www.airalo.com/blog/oneplus"
-  verified: "2026-08"
+  verified: "2026-12"
 
 - claim: "eSIM-stödet för Motorola-modeller stämmer (Razr 40/50/60 och Edge 40/50/60 har eSIM; Moto G-serien i regel inte)"
   file: src/data/esim-devices.json
   source: "https://www.airalo.com/blog/are-motorola-phones-esim-compatible"
-  verified: "2026-08"
+  verified: "2026-12"
 
 - claim: "eSIM-stödet för Nothing-modeller stämmer (Phone (3) har eSIM; Phone (1)/(2)/(2a) saknar det)"
   file: src/data/esim-devices.json
@@ -141,19 +141,19 @@
 - claim: "Alla iPhone från XS/XR och senare stöder eSIM"
   file: src/pages/guider/esim-for-nyborjare.astro
   source: "https://www.telness.se/faq/teknisk-support/enheter-med-stoed-foer-esim"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "De flesta Samsung Galaxy-toppmodeller från S20 och framåt samt Google Pixel från Pixel 3 stöder eSIM"
   file: src/pages/guider/esim-for-nyborjare.astro
   source: "https://www.telness.se/faq/teknisk-support/enheter-med-stoed-foer-esim"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "Rese-eSIM med mindre datapaket kostar från cirka 50–100 kr; veckopaket ofta 100–300 kr"
   file: src/pages/guider/esim-for-nyborjare.astro
   source: "https://www.airalo.com/sv"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Att ta emot SMS utomlands är gratis hos svenska operatörer (Telia: 'Ta emot sms: Gratis' på landssidorna; Telenor 0 kr; Tele2 och Comviq: 'kostar inget extra')"
   file: src/pages/guider/esim-for-nyborjare.astro
   source: "https://www.telia.se/roaming/thailand"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Många rese-eSIM kan bara installeras en gång på en enhet och kan inte flyttas fritt"
   file: src/pages/guider/esim-for-nyborjare.astro
   source: "https://www.airalo.com/sv"
@@ -203,7 +203,7 @@
 - claim: "Svenska operatörers dagspaket utanför EU kostar från cirka 50–130 kr per dag i populära resländer"
   file: src/pages/guider/ringa-utomlands.astro
   source: "https://www.telia.se/roaming/usa"
-  verified: "2026-11"
+  verified: "2026-12"
 
 - claim: "Satellitnät på fartyg och flygplan omfattas inte av EU:s roamingregler och prissätts fritt"
   file: src/pages/guider/ringa-utomlands.astro
@@ -213,7 +213,7 @@
 - claim: "Ett rese-eSIM för en normal semestervecka utanför EU kostar ofta från cirka 50–150 kr"
   file: src/pages/guider/ringa-utomlands.astro
   source: "https://www.airalo.com/sv"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- roaming-utanfor-eu ---
 # Granskningsbara påståenden i guiden Roaming utanför EU.
@@ -236,11 +236,11 @@
 - claim: "Svenska operatörers dagspaket utanför EU kostar ofta cirka 40–130 kr per dag"
   file: src/pages/guider/roaming-utanfor-eu.astro
   source: "https://www.telia.se/roaming/usa"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Att ta emot SMS utomlands är gratis hos svenska operatörer (Tele2: 'kostar inget extra när du får ett sms'; Telia, Telenor och Comviq anger samma sak)"
   file: src/pages/guider/roaming-utanfor-eu.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- storbritannien ---
 # Granskningsbara påståenden: src/pages/lander/storbritannien.astro
@@ -253,7 +253,7 @@
 - claim: "Hallon räknar Storbritannien som EU/EES – ring, sms:a och surfa som hemma"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.hallon.se/support/utomlands/eu-roaming"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Vimla har fri roaming i EU/EES och Storbritannien med en månadsgräns för surf (f.n. 33 GB/mån)"
   file: src/pages/lander/storbritannien.astro
   source: "https://vimla.se/utlandspriser/"
@@ -261,7 +261,7 @@
 - claim: "Storbritannien ingår i Tres 3Världen – surf som hemma med abonnemang som har tjänsten (Tre listar landet som England, Skottland, Wales och Nordirland)"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Storbritannien är ett av Telenors inkluderade roamingländer: mobilabonnemang surfar på ordinarie pott, samtal cirka 9 kr/min, skickade sms 4 kr, mottagna sms gratis, kontantkort omfattas inte"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.telenor.se/roaming/storbritannien/"
@@ -269,11 +269,11 @@
 - claim: "Telia behandlar Storbritannien som land utanför EU-villkoren – dagspris från cirka 130 kr för 0,5 GB eller surfpaket"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.telia.se/roaming/storbritannien"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Storbritannien ingår i flera av Tele2:s större abonnemang (40-60 GB surf); mindre abonnemang använder utlandspriser eller regionspaket"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Storbritanniens landsnummer är +44"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.itu.int/oth/T02020000DD/en"
@@ -285,7 +285,7 @@
 - claim: "Airalo säljer eSIM för Storbritannien med datapaket från helgpaket till månadspaket"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.airalo.com/united-kingdom-esim"
-  verified: "2026-08"
+  verified: "2026-12"
 
 # --- thailand ---
 # Granskningsbara påståenden – /lander/thailand/
@@ -296,19 +296,19 @@
 - claim: "Telia tar betalt per MB (4 kr/MB) i Thailand upp till ett dagstak på cirka 130 kr för 0,5 GB"
   file: src/pages/lander/thailand.astro
   source: "https://www.telia.se/roaming/thailand"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Tele2 säljer datapaket för utvalda resmål utanför EU"
   file: src/pages/lander/thailand.astro
   source: "https://www.tele2.se/tips/vad-kostar-egentligen-samtal-och-surf-i-olika-lander"
-  verified: "2026-09"
+  verified: "2026-12"
 - claim: "Telenor inkluderar Thailand i sin roaming för många abonnemang – surf på ordinarie surfpott utan extra kostnad"
   file: src/pages/lander/thailand.astro
   source: "https://www.telenor.se/roaming/"
-  verified: "2026-09"
+  verified: "2026-12"
 - claim: "eSIM med thailändsk data kostar från cirka 60 kr/vecka, cirka 100 kr för 10 GB (Airalo i SEK: 3 GB/7 dagar 61 kr, 10 GB/7 dagar ca 100 kr; 1 GB/3 dagar ca 40 kr)"
   file: src/pages/lander/thailand.astro
   source: "https://www.airalo.com/thailand-esim"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Thailands landsnummer är +66"
   file: src/pages/lander/thailand.astro
   source: "https://www.itu.int/oth/T02020000CD/en"
@@ -331,11 +331,11 @@
 - claim: "Hos Telia kostar surf i Turkiet från cirka 130 kr per dag för 0,5 GB, med större surfpaket som alternativ"
   file: src/pages/lander/turkiet.astro
   source: "https://www.telia.se/roaming/turkiet"
-  verified: "2026-10"
+  verified: "2026-12"
 - claim: "Turkiet ingår i Tres tjänst 3Världen – kunder med abonnemang som har tjänsten surfar som hemma utan extra kostnad"
   file: src/pages/lander/turkiet.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Turkiets landsnummer är +90"
   file: src/pages/lander/turkiet.astro
   source: "https://www.itu.int/oth/T02020000D6/en"
@@ -347,30 +347,30 @@
 - claim: "Turkiet kräver IMEI-registrering (med hög avgift) först när en turkisk SIM/eSIM använts i en utländsk telefon i mer än 120 dagar; turister och svensk roaming berörs inte"
   file: src/pages/lander/turkiet.astro
   source: "https://simology.io/blog/turkey-imei-registration-tourists-deadlines-fees-workarounds-2026"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "Airalo säljer eSIM för Turkiet med datapaket i flera storlekar, små veckopaket kostar under hundralappen"
   file: src/pages/lander/turkiet.astro
   source: "https://www.airalo.com/turkey-esim"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- usa ---
 # Granskningsbara påståenden – /lander/usa/
 - claim: "USA ligger utanför EU:s roamingregler; svenska operatörer tar dagspris från cirka 130 kr eller säljer surfpaket"
   file: src/pages/lander/usa.astro
   source: "https://www.telia.se/roaming/usa"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Telia tar betalt per MB i USA (4 kr/MB) upp till ett dagstak på cirka 130 kr för 0,5 GB; surfpaket finns från 5 GB och uppåt"
   file: src/pages/lander/usa.astro
   source: "https://www.telia.se/roaming/usa"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Tele2 tillämpar löpande utlandspriser i USA med surf debiterad per MB, om abonnemanget inte har surf utanför EU inkluderad"
   file: src/pages/lander/usa.astro
   source: "https://www.tele2.se/tips/vad-kostar-egentligen-samtal-och-surf-i-olika-lander"
-  verified: "2026-10"
+  verified: "2026-12"
 - claim: "USA ingår i Tres tjänst 3Världen – abonnemang med tjänsten ringer och surfar som hemma vid tillfällig vistelse (upp till 30 dagar)"
   file: src/pages/lander/usa.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "USA:s stora operatörer (AT&T, T-Mobile, Verizon) har stängt sina 2G- och 3G-nät; samtal kräver VoLTE"
   file: src/pages/lander/usa.astro
   source: "https://www.fcc.gov/consumers/guides/plan-ahead-phase-out-3g-cellular-networks-and-service"
@@ -378,7 +378,7 @@
 - claim: "Airalo har amerikanska eSIM från cirka 4 USD (ca 50 kr)"
   file: src/pages/lander/usa.astro
   source: "https://www.airalo.com/united-states-esim"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "USA:s landsnummer är +1"
   file: src/pages/lander/usa.astro
   source: "https://www.itu.int/oth/T02020000DE/en"
@@ -393,15 +393,15 @@
 - claim: "Svenska operatörers dygnspaket utanför EU kostar oftast cirka 40–130 kr per dygn"
   file: src/data/roaming-costs.json
   source: "https://www.telia.se/privat/support/utomlands"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Kalkylatorns spann för operatörsroaming (100–1200 kr/vecka beroende på surfbehov) täcker de stora svenska operatörernas dygnspaketpriser"
   file: src/data/roaming-costs.json
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Kalkylatorns spann för turist-eSIM (40–500 kr/vecka beroende på surfbehov) täcker typiska priser hos stora eSIM-leverantörer"
   file: src/data/roaming-costs.json
   source: "https://www.airalo.com/sv"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "En beloppsspärr på cirka 600–700 kr för dataroaming är standard hos svenska operatörer (motsvarar 50 € enligt förordning (EU) 2022/612 artikel 14.4)"
   file: src/pages/verktyg/roamingkalkylator.astro
   source: "https://eur-lex.europa.eu/eli/reg/2022/612/oj/swe"
@@ -416,7 +416,7 @@
 - claim: "WiFi-samtal är hos flera svenska operatörer avsett för användning i Sverige; formuleringen på landsguiderna och i ordlistan uppmanar därför att kontrollera med sin egen operatör"
   file: src/pages/lander/thailand.astro
   source: "https://community.tre.se/abonnemang-8/wi-fi-samtal-utomlands-1014"
-  verified: "2026-08"
+  verified: "2026-12"
 - claim: "Swish är kopplat till mobilnummer och bankkonto; Mobilt BankID är installerat på enheten och inte beroende av SIM – båda fungerar utomlands med internetuppkoppling"
   file: src/pages/lander/usa.astro
   source: "https://www.bankid.com/privat/skaffa-bankid"
@@ -447,36 +447,36 @@
 - claim: "Tres tjänst 3Världen ingår utan extra kostnad i nya mobilabonnemang och ger svenska priser för samtal, sms och surf i ett hundratal länder"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "3Världen gäller vid tillfällig vistelse i upp till 30 dagar; därefter gäller vanliga utlandspriser och perioden nollställs först efter användning i Sverige"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 # --- tele2 utlandsvillkor (tillagt 2026-09-02) ---
 - claim: "Tele2:s abonnemang Obegränsad Max inkluderar surf i över 140 länder"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Storbritannien ingår i flera av Tele2:s större abonnemang med surf och fria samtalsminuter; mindre abonnemang använder utlandspriser eller surfpaket"
   file: src/pages/lander/storbritannien.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Tele2 har kostnadskontroll för datatrafik utomlands påslagen från start på samtliga abonnemang, och erbjuder regionsbaserade surfpaket utanför EU"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "3Världen begränsas till abonnemangets datamängd, och för obegränsade abonnemang gäller ett tak på 60 GB"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Tele2:s fria samtalsminuter till Storbritannien gäller samtal från Sverige, inte samtal under vistelse i landet"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Comviq tar omkring 21 kr per megabyte för surf i Storbritannien utan surfpaket, motsvarande över 20 000 kr per gigabyte"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.comviq.se/utland/storbritannien"
-  verified: "2026-11"
+  verified: "2026-12"
 # --- operatörsgranskning september 2026 ---
 - claim: "Telenor har inkluderad roaming i EU/EES plus 15 länder: Andorra, Gibraltar, Malaysia, Moldavien, Montenegro, Myanmar, San Marino, Schweiz, Serbien, Storbritannien, Thailand, Turkiet, Ukraina, USA och Vatikanstaten"
   file: src/pages/guider/basta-abonnemang-resa.astro
@@ -489,7 +489,7 @@
 - claim: "Telia saknar inkluderade länder utanför EU/EES men säljer resepaket där samtal, sms och surf ingår för en vecka"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telia.se/roaming/usa"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Vimlas fair use-tak för EU/EES och Storbritannien är 33 GB per månad, och Utlandstjänster måste aktiveras i appen före resa"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://vimla.se/utlandspriser/"
@@ -503,15 +503,15 @@
 - claim: "Telenors tak för surf inom EU/EES är omkring 100 GB per månad för abonnemang med obegränsad surf"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telenor.se/roaming/"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Telias tak för surf inom EU/EES är 100 GB per månad"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telia.se/roaming/eu"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Tele2:s tak för surf inom EU/EES är 30-60 GB per månad beroende på abonnemang"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.tele2.se/utland"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Vimlas tak för surf inom EU/EES och Storbritannien är 33 GB per månad"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://vimla.se/utlandspriser/"
@@ -519,11 +519,11 @@
 - claim: "Hallon, Comviq och Tre publicerar inte sina EU-tak utan hänvisar kunden till inloggat läge respektive abonnemangets allmänna villkor"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/support/utomlands/eu-roaming"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Hallons överförbrukningspris när EU-gränsen passeras är cirka 0,0143 kr per megabyte"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/support/utomlands/eu-roaming"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- ringa-till-utlandet (ny sida 2026-09) ---
 - claim: "Samtal från Sverige till ett annat EU/EES-land får kosta högst 19 eurocent per minut exklusive moms, och sms högst 6 eurocent – EU-reglerat tak som gäller automatiskt sedan 15 maj 2019"
@@ -536,30 +536,30 @@
   verified: "2026-11"
 - claim: "Utanför EU/EES finns inget pristak för roaming, och även mottagna samtal kan kosta"
   file: src/pages/guider/ringa-till-utlandet.astro
-  source: "https://www.telia.se/roaming/utanfor-eu"
-  verified: "2026-10"
+  source: "https://www.telia.se/roaming/usa"
+  verified: "2026-12"
 - claim: "Tre säljer tilläggstjänsten 3Global för billigare samtal och sms från Sverige till utlandet"
   file: src/pages/guider/ringa-till-utlandet.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- turkiet (kompletterat 2026-09) ---
 - claim: "Turkiet ingår i Tres 3Världen – med 3Världen i abonnemanget ringer, sms:ar och surfar du i Turkiet på samma villkor som hemma"
   file: src/pages/lander/turkiet.astro
   source: "https://www.tre.se/handla/tjanster/3varlden"
-  verified: "2026-11"
+  verified: "2026-12"
 - claim: "Telia tar drygt 12 kr per minut plus öppningsavgift för samtal Turkiet–Sverige, och cirka 5 kr per minut för mottagna samtal i Turkiet"
   file: src/pages/lander/turkiet.astro
   source: "https://www.telia.se/roaming/turkiet"
-  verified: "2026-10"
+  verified: "2026-12"
 - claim: "Telias paket Semestervecka innehåller fria samtal och sms samt 1 GB surf, giltigt i 7 dagar, och gäller bland annat i Turkiet"
   file: src/pages/lander/turkiet.astro
   source: "https://www.telia.se/support/mobiltelefoni/guider/sa-funkar-surfpaket-och-semestervecka"
-  verified: "2026-10"
+  verified: "2026-12"
 - claim: "Telias paket Semestervecka ger fria samtal och sms plus 1 GB surf i sju dagar och gäller bland annat i Turkiet, Thailand, Storbritannien och USA"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.telia.se/support/mobiltelefoni/guider/sa-funkar-surfpaket-och-semestervecka"
-  verified: "2026-11"
+  verified: "2026-12"
 
 # --- turkiet: Telenor-avsnitt (tillagt 2026-10-31) ---
 - claim: "Telenor inkluderar Turkiet i roamingen för abonnemang – surf ur ordinarie pott utan extra kostnad, tak 100 GB/mån vid obegränsad surf; kontantkort betalar 99 kr/dygn (1 GB, Surfpass)"
