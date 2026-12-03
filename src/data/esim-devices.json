@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11",
+  "updated": "2026-12",
   "brands": [
     {
       "name": "Apple",
@@ -95,10 +95,10 @@
         { "model": "Galaxy S20 / S20+ / S20 Ultra", "esim": "ja", "note": "Gäller inte S20 FE – den saknar eSIM." },
         { "model": "Galaxy S20 FE", "esim": "nej", "note": "" },
         { "model": "Galaxy Z Flip-serien (alla)", "esim": "ja", "note": "" },
-        { "model": "Galaxy Z Fold-serien (alla)", "esim": "ja", "note": "" },
+        { "model": "Galaxy Z Fold-serien (alla)", "esim": "ja", "note": "Gäller även Galaxy Z TriFold." },
         { "model": "Galaxy A57 / A56 / A37 / A36", "esim": "ja", "note": "Europeiska varianter har eSIM." },
         { "model": "Galaxy A55 / A54 / A35", "esim": "ja", "note": "Europeiska varianter har eSIM." },
-        { "model": "Galaxy A53 / A52 / A34 / A33 eller äldre A-modeller", "esim": "nej", "note": "Äldre och enklare A-modeller saknar eSIM. Även enklare nyare modeller som A26 och A16 saknar eSIM i europeiska varianter." }
+        { "model": "Galaxy A53 / A52 / A34 / A33 eller äldre A-modeller", "esim": "nej", "note": "Äldre och enklare A-modeller saknar eSIM. Även enklare nyare modeller som A27, A26, A17 och A16 saknar eSIM i europeiska varianter." }
       ]
     },
     {
