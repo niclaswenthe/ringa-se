@@ -1,6 +1,6 @@
 {
   "_kommentar": "PILOT (2026-11-29): strukturerad abonnemangsdata för abonnemangsväljaren. Endast Tre och Telia tills piloten utvärderats. Regler: (1) lagra ALLTID ordinarie pris, aldrig kampanjpris – kampanjer ändras veckovis och länkas ut; (2) okänd eller ej belagd uppgift = null med förklaring i *_not, aldrig en gissning; (3) varje operatör har källa och verified per fält-grupp. Underhålls månatligen av faktagranskningsagenten. Sidorna visar priser som 'från cirka X kr', aldrig exakta.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "operatorer": [
     {
       "id": "tre",
@@ -12,7 +12,7 @@
         { "id": "tre-25", "namn": "25 GB", "surf_gb": 25, "pris_bindning_24": 329, "pris_utan_bindning": null },
         { "id": "tre-obg", "namn": "Obegränsat", "surf_gb": null, "pris_bindning_24": 429, "pris_utan_bindning": 449 }
       ],
-      "pris_not": "Ordinarie priser med 24 månaders bindning. Pris utan bindning publiceras inte tydligt för 6 och 25 GB; för Obegränsat är 449 kr priset efter bindningstiden. Black Week-priser (199/249/299 kr t.o.m. 30 nov 2026) är medvetet INTE lagrade.",
+      "pris_not": "Ordinarie priser med 24 månaders bindning. Pris utan bindning publiceras inte tydligt för 6 och 25 GB: Tres beställningssida visar 349 och 249 kr intill valet mellan 24 månader (spara 20 kr/mån) och ingen bindningstid, men knyter inte uttryckligen priset till valet (2026-12-02) – därför null. För Obegränsat är 449 kr priset efter bindningstiden. Kampanjpriser är medvetet INTE lagrade.",
       "pris_kalla": "https://www.tre.se/handla/mobilabonnemang",
       "resor": {
         "eu_tak_gb": null,
@@ -30,7 +30,7 @@
         "familj_not": "149 kr/mån per extra användare med 24 mån bindning, 169 kr utan. Delar surf med huvudabonnemanget, egna fria samtal och sms. Har huvudabonnemanget 3Världen gäller det även extra användare.",
         "samlingsrabatt": null
       },
-      "verified": "2026-11-30"
+      "verified": "2026-12-02"
     },
     {
       "id": "telia",
@@ -42,7 +42,7 @@
         { "id": "telia-20", "namn": "20 GB", "surf_gb": 20, "pris_bindning_24": null, "pris_utan_bindning": 399 },
         { "id": "telia-obg", "namn": "Obegränsad", "surf_gb": null, "pris_bindning_24": 499, "pris_utan_bindning": 499 }
       ],
-      "pris_not": "Ordinarie priser. 10 och 20 GB säljs utan bindningstid. Obegränsad kostar 499 kr både med och utan bindning; Obegränsad Plus med streamingtjänster (från 569 kr) är inte med i piloten. Black Week-kampanjen (halva priset i 6 mån) och dubbel surf på 20 GB är medvetet INTE lagrade.",
+      "pris_not": "Ordinarie priser. 10 och 20 GB säljs utan bindningstid. Obegränsad kostar 499 kr både med och utan bindning; Obegränsad Plus med streamingtjänster (från 569 kr) är inte med i piloten. Kampanjer (2026-12-02: julerbjudande på Obegränsad Plus och Extra användare, dubbel surf på 20 GB Ungdom) är medvetet INTE lagrade.",
       "pris_kalla": "https://www.telia.se/mobilabonnemang",
       "resor": {
         "eu_tak_gb": 100,
@@ -61,7 +61,7 @@
         "samlingsrabatt": 100,
         "samlingsrabatt_not": "100 kr/mån med obegränsad surf + bredband från Telia."
       },
-      "verified": "2026-11-30"
+      "verified": "2026-12-02"
     }
   ]
 }
