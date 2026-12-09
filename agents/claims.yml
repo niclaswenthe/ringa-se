@@ -594,3 +594,13 @@
   file: src/pages/verktyg/abonnemangsvaljare.astro
   source: "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_sv.htm"
   verified: "2026-11"
+
+# --- turkiet (rättelse 2026-12-09) ---
+- claim: "Hos Tele2 ingår 60 GB surf i Turkiet i Obegränsad Max (Zon A), och Turkiet ingår även i äldre abonnemang som Obegränsad Snabbare (40 GB), Snabbast (50 GB), Plus och Premium (60 GB)"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.tele2.se/support/mobilt/lander-i-och-utanfor-eu"
+  verified: "2026-12"
+- claim: "Telenor-kunder surfar i Turkiet på sin vanliga pott men betalar 19 kr per minut för samtal, även mottagna – samtalen ingår inte"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.telenor.se/roaming/turkiet/"
+  verified: "2026-12"
