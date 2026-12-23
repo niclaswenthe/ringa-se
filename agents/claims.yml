@@ -344,10 +344,10 @@
   file: src/pages/lander/turkiet.astro
   source: "https://112.gov.tr/"
   verified: "2026-08"
-- claim: "Turkiet kräver IMEI-registrering (med hög avgift) först när en turkisk SIM/eSIM använts i en utländsk telefon i mer än 120 dagar; turister och svensk roaming berörs inte"
+- claim: "En telefon från utlandet måste registreras i Turkiet inom 120 dagar efter inresa, mot avgift, annars spärras den"
   file: src/pages/lander/turkiet.astro
-  source: "https://simology.io/blog/turkey-imei-registration-tourists-deadlines-fees-workarounds-2026"
-  verified: "2026-08"
+  source: "https://iro.sabanciuniv.edu/en/imei-registration"
+  verified: "2026-12"
 - claim: "Airalo säljer eSIM för Turkiet med datapaket i flera storlekar, små veckopaket kostar under hundralappen"
   file: src/pages/lander/turkiet.astro
   source: "https://www.airalo.com/turkey-esim"
@@ -603,4 +603,30 @@
 - claim: "Telenor-kunder surfar i Turkiet på sin vanliga pott men betalar 19 kr per minut för samtal, även mottagna – samtalen ingår inte"
   file: src/pages/lander/turkiet.astro
   source: "https://www.telenor.se/roaming/turkiet/"
+  verified: "2026-12"
+
+# --- turkiet, tabell per operatör (2026-12-23) ---
+- claim: "3Världen ingår i alla mobilabonnemang Tre säljer i dag, gäller upp till 30 dagar i sträck, och ger 60 GB per månad vid obegränsad surf"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.tre.se/handla/tjanster/3varlden"
+  verified: "2026-12"
+- claim: "Telias surfpaket i Turkiet: 5 GB 199 kr, 10 GB 299 kr, 25 GB 399 kr, alla i 14 dagar"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.telia.se/roaming/turkiet"
+  verified: "2026-12"
+- claim: "Comviq säljer surfpaket för Turkiet med 50 GB från 199 kr (24 timmar eller 7 dagar); utan paket 45 kr per MB"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.comviq.se/utland/turkiet"
+  verified: "2026-12"
+- claim: "Hallons Surfpass Europa gäller i Turkiet: 1 GB 169 kr, 3 GB 249 kr, i 30 dagar"
+  file: src/pages/lander/turkiet.astro
+  source: "https://www.hallon.se/surfpass"
+  verified: "2026-12"
+- claim: "Vimlas fria roaming gäller EU/EES och Storbritannien, inte Turkiet"
+  file: src/pages/lander/turkiet.astro
+  source: "https://vimla.se/utlandspriser/"
+  verified: "2026-12"
+- claim: "Airalos eSIM för Turkiet med 5 GB kostar runt 100 kr (9 USD)"
+  file: src/pages/lander/turkiet.astro
+  source: "https://esimdb.com/turkey/airalo"
   verified: "2026-12"

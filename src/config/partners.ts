@@ -98,10 +98,35 @@ export const partners = {
 export type PartnerKey = keyof typeof partners;
 
 /** Väljer djuplänk om den finns, annars partnerns standardlänk. */
-export function affiliateUrl(partner: PartnerKey, mal?: string): string {
+export function affiliateUrl(
+  partner: PartnerKey,
+  mal?: string,
+  etikett?: string
+): string {
   const p: Partner = partners[partner];
-  if (mal && p.deepLinks && p.deepLinks[mal]) {
-    return p.deepLinks[mal];
+  const url = (mal && p.deepLinks?.[mal]) || p.url;
+  return etikett ? medEtikett(url, p, etikett) : url;
+}
+
+/**
+ * Fast etikett per sida och knapp ("turkietSnabbval") så att nätverkens
+ * rapporter visar vilken länk som gav klicket. Etiketten är densamma för alla
+ * besökare, säger inget om personen och sätter inga cookies på Ringa.se.
+ * Impact läser subId1, Adtraction epi (måste stå före url-parametern).
+ */
+function medEtikett(url: string, p: Partner, etikett: string): string {
+  if (!/^[A-Za-z0-9]{1,100}$/.test(etikett)) {
+    throw new Error(`Ogiltig länketikett "${etikett}" – endast bokstäver a–z och siffror`);
   }
-  return p.url;
+  if (!p.tracking) return url;
+  if (p.network === "Impact") {
+    return `${url}${url.includes("?") ? "&" : "?"}subId1=${etikett}`;
+  }
+  if (p.network === "Adtraction") {
+    const i = url.indexOf("&url=");
+    return i === -1
+      ? `${url}&epi=${etikett}`
+      : `${url.slice(0, i)}&epi=${etikett}${url.slice(i)}`;
+  }
+  return url;
 }
