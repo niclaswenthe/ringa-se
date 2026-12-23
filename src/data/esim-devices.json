@@ -59,11 +59,13 @@
     {
       "name": "Motorola",
       "models": [
-        { "model": "Razr 40 / 50 / 60 (alla varianter)", "esim": "ja", "note": "" },
+        { "model": "Razr 40 / 50 / 60 / 70 (alla varianter)", "esim": "ja", "note": "" },
+        { "model": "Edge 70-serien", "esim": "ja", "note": "" },
         { "model": "Edge 60-serien", "esim": "ja", "note": "" },
         { "model": "Edge 50-serien (inkl. Fusion, Neo, Pro)", "esim": "ja", "note": "" },
-        { "model": "Edge 40-serien", "esim": "ja", "note": "" },
-        { "model": "Moto G-serien (de flesta modeller)", "esim": "nej", "note": "Enstaka undantag finns (t.ex. Moto G34). Kontrollera din modell: slå *#06# – visas ett EID-nummer har telefonen eSIM." }
+        { "model": "Edge 40 Neo / 40 Pro", "esim": "ja", "note": "" },
+        { "model": "Moto G34 / G35 / G53 / G54 / G55 / G67 / G75 / G77 / G85 / G86", "esim": "ja", "note": "Stödet kan skilja mellan länder. Slå *#06# – visas ett EID-nummer har telefonen eSIM." },
+        { "model": "Moto G, övriga modeller", "esim": "delvis", "note": "Äldre och enklare modeller saknar ofta eSIM. Slå *#06# – visas ett EID-nummer har telefonen eSIM." }
       ]
     },
     {
