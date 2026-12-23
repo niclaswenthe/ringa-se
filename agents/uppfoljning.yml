@@ -97,3 +97,26 @@
     körning: rätta prompten och kör en månad till. Fel båda gångerna:
     avveckla väljaren och behåll Ringa.se som reseguide.
   granskas: "2027-01"
+
+- id: turkiet-titel-och-tabell
+  beslut: >
+    Turkietsidan fick 2026-12-23 ny titel ("Ingår Turkiet i 3Världen och
+    Telenor? Surf & samtal"), en tabell med svar per operatör överst och
+    länketiketterna turkietSnabbval och turkietRekommendation (Impact, SubId1).
+  risk: >
+    Titeln kan sänka klickfrekvensen eller placeringen. Trafiken är liten och
+    säsongsstyrd, så antal visningar och klick säger inget i sig.
+  underlag: >
+    Baslinje från Search Console 2026-09-22 till 2026-12-21, filtrerat på
+    Sida /lander/turkiet/: 7 klick, 2198 visningar, CTR 0,32 %, position 8,3.
+    Visningarna föll från cirka 31 till 12 per dag i mitten av november medan
+    positionen låg kvar runt 8, vilket talar för säsong. Be Niclas om samma
+    export för tiden från 2026-12-24, plus klick per SubId1 i Impact.
+  beslutsregel: >
+    Februari: kontrollera bara att positionen inte fallit under cirka 12.
+    Har den det, återställ den gamla titeln. Annars flytta granskas till
+    2027-05 och döm då på CTR: tydligt över 0,32 % innebär att samma upplägg
+    (svar per operatör överst) görs på Thailand, USA och Storbritannien.
+    Oförändrad CTR innebär att modellen inte byggs ut. Rutan "behålla eller
+    byta" byggs först när sidan får klick att testa den på.
+  granskas: "2027-02"
