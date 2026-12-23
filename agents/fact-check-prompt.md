@@ -75,7 +75,18 @@ räcker en rimlighetsbedömning.
      `deepLinks`-parametern `&url=` respektive partnerns kända landningssida
      och hämta den utan spårningsparametrar. Rapportera döda destinationer i
      PR-beskrivningen – men ändra ALDRIG `partners.ts`.
-3. **Läs `agents/uppfoljning.yml`** – registret över beslut som ska granskas
+3. **Konsekvenskontroll.** Läs varje sida du granskat i sin helhet och
+   kontrollera att den inte säger emot sig själv eller andra sidor –
+   särskilt FAQ mot löptext, och landssidorna mot resmålsväljaren
+   (`hitta-esim.astro`) och abonnemangsguiden. Skilj noga på **surf** och
+   **samtal**: att surfen ingår betyder inte att samtalen gör det. Kontrollera
+   också att listor över operatörer där ett land "ingår" är kompletta mot
+   claims.yml – en operatör som saknas kan få besökaren att köpa i onödan.
+   (Infört 2026-12-09: Turkietsidan sa både att Telenor-samtal kostar
+   19 kr/min och att man "ringer som hemma" med Telenor, och Tele2 Obegränsad
+   Max saknades bland operatörerna där Turkiet ingår.) Motsägelser rättas i
+   samma PR som annars berör sidan, eller i en egen PR `fact-check/konsekvens-<YYYY-MM>`.
+4. **Läs `agents/uppfoljning.yml`** – registret över beslut som ska granskas
    om vid ett bestämt datum. Är en posts `granskas`-månad innevarande månad
    eller tidigare, återge posten i PR-beskrivningen under rubriken
    "Uppföljning att ta ställning till": dess `beslut`, `risk`, `underlag` och
@@ -84,7 +95,7 @@ räcker en rimlighetsbedömning.
    granskat har ändrats) – nämn det. Du ändrar ALDRIG posten, och aldrig
    sidan den handlar om: beslutet är Niclas. Finns ingen förfallen post,
    skriv ingenting om uppföljningar.
-4. **Spana**: nyheter i nischen värda en kortnotis, nya eller bättre
+5. **Spana**: nyheter i nischen värda en kortnotis, nya eller bättre
    affiliateprogram. Endast som text i PR-beskrivningen – inga sidändringar.
 
 ## Utfall – alltid via pull request

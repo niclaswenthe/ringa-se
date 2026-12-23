@@ -15,9 +15,11 @@ interface Props {
   mal: string;
   /** Ett ärligt kortbesked: lönar sig eSIM här, eller beror det? */
   besked: string;
+  /** Fast länketikett för nätverkens rapporter, t.ex. "turkietSnabbval". */
+  etikett?: string;
 }
 
-const { land, mal, besked } = Astro.props;
+const { land, mal, besked, etikett } = Astro.props;
 ---
 
 <aside class="esim-snabbval" aria-label={`Hitta eSIM för ${land}`}>
@@ -28,6 +30,7 @@ const { land, mal, besked } = Astro.props;
   <AffiliateButton
     partner="airalo"
     mal={mal}
+    etikett={etikett}
     text="Se paket och aktuella priser hos Airalo"
   />
   <p class="snabbval-mer">

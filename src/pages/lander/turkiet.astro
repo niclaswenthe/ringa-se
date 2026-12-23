@@ -3,7 +3,7 @@ import GuideLayout from "../../layouts/GuideLayout.astro";
 import AffiliateButton from "../../components/AffiliateButton.astro";
 import EsimSnabbval from "../../components/EsimSnabbval.astro";
 
-const factChecked = "2026-12-02";
+const factChecked = "2026-12-23";
 
 const faq = [
   {
@@ -12,11 +12,11 @@ const faq = [
   },
   {
     q: "Ingår Turkiet i 3Världen?",
-    a: "Ja. Turkiet finns med på Tres lista över länder i 3Världen. Har du 3Världen i ditt abonnemang ringer, sms:ar och surfar du i Turkiet på samma villkor som hemma. Kontrollera först att just ditt abonnemang innehåller 3Världen – det ingår inte i alla.",
+    a: "Ja. Turkiet finns med på Tres lista över länder i 3Världen. Har du 3Världen i ditt abonnemang ringer, sms:ar och surfar du i Turkiet på samma villkor som hemma. Tjänsten ingår i de mobilabonnemang Tre säljer i dag; har du ett äldre kan du kontrollera det på Mitt3.",
   },
   {
     q: "Vad kostar det att ringa hem till Sverige från Turkiet?",
-    a: "Med löpande utlandspriser är det dyrt: hos Telia drygt 12 kr per minut plus öppningsavgift, och även mottagna samtal kostar runt 5 kr per minut. Med 3Världen, ett Telenor-abonnemang som inkluderar Turkiet eller Telias paket Semestervecka ringer du betydligt billigare. Billigast är appsamtal över data eller wifi.",
+    a: "Med löpande utlandspriser är det dyrt: hos Telia drygt 12 kr per minut plus öppningsavgift, och även mottagna samtal kostar runt 5 kr per minut. Med 3Världen eller Telias paket Semestervecka ringer du betydligt billigare. Hos Telenor ingår surfen men inte samtalen – de kostar 19 kr per minut, även mottagna. Billigast är appsamtal över data eller wifi.",
   },
   {
     q: "Kan jag använda WhatsApp och FaceTime i Turkiet?",
@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: "Måste jag registrera min telefon i Turkiet?",
-    a: "Inte som turist. Först om du använder en turkisk SIM- eller eSIM-profil i samma telefon i mer än 120 dagar kräver Turkiet en IMEI-registrering med hög avgift. Kortare semestrar berörs inte alls.",
+    a: "Inte för en vanlig semester. En telefon från utlandet kan användas i Turkiet i upp till 120 dagar innan den behöver registreras mot en hög avgift. Stannar du längre bör du kontrollera reglerna med de turkiska myndigheterna.",
   },
   {
     q: "Fungerar Telenor i Turkiet?",
@@ -39,55 +39,95 @@ const faq = [
 
 {/* Titel och beskrivning följer sökintentionen (Search Console okt 2026):
     besökarna söker "3världen turkiet", "telenor turkiet" och "ringa från
-    turkiet till sverige" – inte eSIM. Position 8,6 men CTR 0,36 % berodde
-    på att titeln ledde med fel sak. */}
+    turkiet till sverige" – inte eSIM. Exporten sept–dec 2026: position 8,3,
+    7 klick på 2 198 visningar. Titeln ställer därför besökarens egen fråga,
+    och svaret per operatör ligger först på sidan. */}
 <GuideLayout
-  title="Ringa & surfa i Turkiet – 3Världen, Telenor och eSIM"
-  description="Ingår Turkiet i 3Världen? Fungerar Telenor i Turkiet? Vad kostar det att ringa hem till Sverige – och när lönar sig eSIM? Faktagranskade svar med källor."
+  title="Ingår Turkiet i 3Världen och Telenor? Surf & samtal"
+  description="Kort svar för Tre, Telenor, Tele2, Telia, Comviq, Hallon och Vimla: ingår surfen i Turkiet, och vad kostar det att ringa hem till Sverige?"
   h1="Ringa & surfa i Turkiet"
   hasAffiliateLinks={true}
   factChecked={factChecked}
   faq={faq}
 >
   <p>
-    Turkiet ligger utanför EU, så din svenska <a href="/ordlista/#roaming">roaming</a>
-    fungerar men kostar extra – ofta i form av ett dagspris eller surfpaket. För
-    en vanlig semestervecka blir ett rese-eSIM nästan alltid billigare än
-    operatörens dagspriser. Här går vi igenom vad som gäller, med
-    <a href="/verktyg/roamingkalkylator/">kalkylatorn</a> som snabbaste vägen
-    till en prisuppskattning för just din resa.
+    Det beror på din operatör. Hos Tre, Telenor och vissa Tele2-abonnemang
+    ingår surfen i Turkiet, och då behöver du inte köpa något. Hos övriga
+    kostar den extra, eftersom Turkiet ligger utanför EU. Hitta din operatör
+    här:
+  </p>
+
+  <h2>Ingår Turkiet i ditt abonnemang?</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Surf och samtal i Turkiet, per operatör</caption>
+      <thead>
+        <tr>
+          <th scope="col">Operatör</th>
+          <th scope="col">Vad gäller i Turkiet?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.tre.se/handla/tjanster/3varlden">Tre med 3Världen</a></td>
+          <td><strong>Ja, både surf och samtal ingår.</strong> Köp ingenting.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.telenor.se/roaming/turkiet/">Telenor</a></td>
+          <td>
+            <strong>Surfen ingår, samtalen inte.</strong> Att ringa och ta emot
+            samtal kostar 19 kr per minut. Kontantkort betalar även för surfen.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://www.tele2.se/support/mobilt/lander-i-och-utanfor-eu">Tele2</a></td>
+          <td>
+            <strong>Surfen ingår i Obegränsad Max</strong> (60 GB) och i de
+            äldre Snabbare, Snabbast, Plus och Premium. Annars inte. Kolla
+            samtalspriset hos Tele2.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://www.telia.se/roaming/turkiet">Telia</a></td>
+          <td>
+            <strong>Ingår inte.</strong> Surfpaket från cirka 200 kr för 5 GB i
+            14 dagar. Utan paket cirka 130 kr per dygn.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://www.comviq.se/utland/turkiet">Comviq</a></td>
+          <td>
+            <strong>Ingår inte.</strong> Surfpaket med 50 GB från cirka 200 kr.
+            Utan paket 45 kr per megabyte – slå inte på dataroaming utan paket.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://www.hallon.se/surfpass">Hallon</a></td>
+          <td>
+            <strong>Ingår inte.</strong> Surfpass från cirka 170 kr för 1 GB i
+            30 dagar.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://vimla.se/utlandspriser/">Vimla</a></td>
+          <td><strong>Ingår inte.</strong> Vimlas fria roaming gäller EU/EES och Storbritannien.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Villkoren kan skilja mellan nya och äldre abonnemang. Kontrollera ditt eget
+    hos operatören före resan, och stäng av
+    <a href="/ordlista/#dataroaming">dataroaming</a> tills du vet vad som
+    gäller.
   </p>
 
   <EsimSnabbval
     land="Turkiet"
     mal="turkiet"
-    besked="Beror på din operatör. Turkiet ingår i Tres 3Världen och bland Telenors inkluderade länder – har du något av det behöver du inget eSIM. Annars lönar det sig tydligt."
+    etikett="turkietSnabbval"
+    besked="Ingår surfen redan? Då behöver du inget eSIM. Ingår den inte är ett eSIM ofta billigare än operatörens eget surfpaket."
   />
-
-  <h2>Fungerar min svenska operatör i Turkiet – och vad kostar det?</h2>
-  <p>
-    Ja, svenska abonnemang fungerar i Turkiet, men eftersom landet ligger
-    utanför EU/EES gäller inte
-    <a href="/ordlista/#roam-like-at-home">roam like at home</a> – varje
-    operatör sätter egna priser. Hos till exempel
-    <a href="https://www.telia.se/roaming/turkiet">Telia</a> kostar surf i
-    Turkiet från cirka 130 kr per dag för en halv gigabyte, med större
-    surfpaket som alternativ. Två operatörer har däremot Turkiet inkluderat:
-    Tre-kunder med rätt abonnemang via
-    <a href="https://www.tre.se/handla/tjanster/3varlden">3Världen</a>, och
-    <a href="https://www.telenor.se/roaming/">Telenor</a> som har landet bland
-    sina inkluderade roamingländer för mobilabonnemang. Där surfar du som
-    hemma utan extra kostnad.
-  </p>
-  <p>
-    Spannet mellan operatörerna är alltså stort – från noll extra till
-    hundralappar per dag. Kolla alltid din egen operatörs utlandssida för
-    Turkiet innan avresa, och stäng av
-    <a href="/ordlista/#dataroaming">dataroaming</a> tills du vet vad som
-    gäller. Mer om grunderna finns i
-    <a href="/guider/ringa-utomlands/">stora guiden</a> och i guiden om
-    <a href="/guider/roaming-utanfor-eu/">roaming utanför EU</a>.
-  </p>
 
   <p class="notis">
     <strong>Reser du ofta?</strong> Turkiet ligger utanför EU-roamingen, och
@@ -106,11 +146,10 @@ const faq = [
     något inför resan.
   </p>
   <p>
-    Två saker är värda att kontrollera först. 3Världen ingår inte i alla Tres
-    abonnemang – på vissa ingår det, på andra behöver det läggas till – så
-    titta efter det på Mina sidor innan du reser. Och listan över länder är
-    Tres egen och kan ändras, så gör kontrollen inför just din resa snarare än
-    att lita på ett gammalt besked.
+    3Världen ingår i alla mobilabonnemang som Tre säljer i dag. Har du ett
+    äldre abonnemang ser du på Mitt3 om tjänsten är aktiverad – saknas den kan
+    Tres kundservice lägga till den. Den gäller i upp till 30 dagar i sträck,
+    och har du obegränsad surf kan du använda 60 GB per månad utomlands.
   </p>
 
   <h2>Fungerar Telenor i Turkiet?</h2>
@@ -142,8 +181,9 @@ const faq = [
     samtal hem kan alltså bli några hundralappar.
   </p>
   <p>
-    Det finns tre vägar runt det. Har du 3Världen hos Tre eller ett
-    Telenor-abonnemang med Turkiet inkluderat ringer du som hemma. Telia säljer
+    Det finns tre vägar runt det. Har du 3Världen hos Tre ringer du som
+    hemma. (Telenor-kunder surfar fritt i Turkiet, men samtal kostar 19 kr per
+    minut även där – se ovan.) Telia säljer
     paketet
     <a href="https://www.telia.se/support/mobiltelefoni/guider/sa-funkar-surfpaket-och-semestervecka">Semestervecka</a>,
     som ger fria samtal och sms plus 1 GB surf i sju dagar och gäller i
@@ -158,12 +198,16 @@ const faq = [
     <a href="/guider/ringa-till-utlandet/">ringa till och från utlandet</a>.
   </p>
 
-  <h2>Därför är eSIM oftast bättre i Turkiet</h2>
+  <h2>När lönar sig eSIM i Turkiet?</h2>
   <p>
-    Ett rese-<a href="/ordlista/#esim">eSIM</a> för Turkiet ger dig en fast,
-    känd kostnad i förväg i stället för löpande dagspriser – för en vecka
-    handlar det typiskt om priset för en enda dags operatörsroaming hos de
-    dyrare operatörerna. Du installerar
+    När surfen inte ingår hos din operatör. Ett
+    rese-<a href="/ordlista/#esim">eSIM</a> med 5 GB kostar runt 100 kr, ungefär
+    hälften av Telias surfpaket med lika mycket surf. Ett undantag är Comviq:
+    deras paket rymmer 50 GB, så ska du surfa mycket kan det vara både enklare
+    och billigare än ett eSIM. Jämför de två innan du köper.
+  </p>
+  <p>
+    Du installerar
     <a href="/ordlista/#esim-profil">eSIM-profilen</a> hemma före resan,
     behåller ditt svenska nummer aktivt för SMS tack vare
     <a href="/ordlista/#dual-sim">dual SIM</a>, och surfar på turkiskt nät
@@ -181,7 +225,7 @@ const faq = [
     Kontrollera aktuellt pris hos leverantören; betalningen sker i förväg så
     det finns ingen risk för efterdebitering.
   </p>
-  <AffiliateButton partner="airalo" mal="turkiet" text="Se Airalos eSIM för Turkiet" />
+  <AffiliateButton partner="airalo" mal="turkiet" etikett="turkietRekommendation" text="Se Airalos eSIM för Turkiet" />
 
   <h2>Praktiskt: riktnummer, WiFi-samtal och nödnummer</h2>
   <p>
@@ -199,10 +243,10 @@ const faq = [
       svenska operatörer bara i Sverige – räkna inte med den i Turkiet.
     </li>
     <li>
-      En kuriositet för långresenärer: använder du en turkisk SIM/eSIM-profil i
-      samma telefon i mer än 120 dagar kräver Turkiet en
-      <a href="https://simology.io/blog/turkey-imei-registration-tourists-deadlines-fees-workarounds-2026">IMEI-registrering</a>
-      med rejäl avgift. Vanliga semestrar och svensk roaming berörs inte.
+      Stannar du länge: en telefon från utlandet behöver
+      <a href="https://iro.sabanciuniv.edu/en/imei-registration">registreras i
+      Turkiet</a> inom 120 dagar, mot en rejäl avgift. En vanlig semester
+      berörs inte.
     </li>
     <li>
       Undvik att svara på okända inkommande samtal när du roamar utanför EU –

@@ -13,11 +13,13 @@ interface Props {
   text: string;
   /** Djuplänksnyckel, t.ex. "thailand". Utan den används standardlänken. */
   mal?: string;
+  /** Fast etikett för nätverkens rapporter, t.ex. "turkietSnabbval". */
+  etikett?: string;
 }
 
-const { partner, text, mal } = Astro.props;
+const { partner, text, mal, etikett } = Astro.props;
 const target = partners[partner];
-const href = affiliateUrl(partner, mal);
+const href = affiliateUrl(partner, mal, etikett);
 ---
 
 <p class="affiliate-button-wrap">
