@@ -90,13 +90,19 @@
     besöksdata – Search Console visar bara reserelaterade sökningar eftersom
     sajten bara rankar på sådana.
   beslutsregel: >
-    Två körningar i rad utan sakfel och utan lagrade kampanjpriser: skala
-    upp till alla sex operatörer (Tele2, Comviq, Hallon, Vimla tillkommer;
-    Telenor tas med utan annonslänk), ta bort noindex, lägg väljaren i menyn
-    och bygg persona-sidor (resenär, familj, ung, pensionär). Fel i en
-    körning: rätta prompten och kör en månad till. Fel båda gångerna:
-    avveckla väljaren och behåll Ringa.se som reseguide.
-  granskas: "2027-01"
+    Ändrad 2026-12-23 av Niclas: korrekt data räcker inte, det krävs också
+    tecken på att besökare vill jämföra. Den gamla regeln (skala upp till sex
+    operatörer efter två felfria körningar) gäller inte längre. Till maj:
+    behåll väljaren med Tre och Telia, dold, med veckokoll. I maj, ta
+    ställning tillsammans med posten turkiet-titel-och-tabell. Bygg vidare
+    bara om datan hållit OCH minst ett av detta stämmer: testpersonerna
+    tyckte att beskedet var rätt och användbart, eller Turkietsidan har fått
+    så många klick att rutan "behålla eller byta" kan testas där. Första
+    steget är då den rutan, inte fler operatörer. Finns inget intresse:
+    avveckla väljaren och veckokollen och behåll Ringa.se som reseguide.
+    Hittas sakfel i priserna som besökare hunnit se: ta upp det direkt, vänta
+    inte till maj.
+  granskas: "2027-05"
 
 - id: turkiet-titel-och-tabell
   beslut: >
