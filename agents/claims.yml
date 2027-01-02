@@ -387,6 +387,19 @@
   file: src/pages/lander/usa.astro
   source: "https://www.fcc.gov/911-wireless-services"
   verified: "2026-08"
+# --- Tele2 Obegränsad Max i USA, Thailand och Storbritannien (konsekvensrättelse 2027-01-02) ---
+- claim: "Hos Tele2 ingår 60 GB surf i USA i Obegränsad Max (Zon A), och USA ingår även i de äldre Obegränsad Snabbare, Snabbast, Plus och Premium"
+  file: src/pages/lander/usa.astro
+  source: "https://www.tele2.se/support/mobilt/lander-i-och-utanfor-eu"
+  verified: "2027-01"
+- claim: "Hos Tele2 ingår 60 GB surf i Thailand i Obegränsad Max (Zon A), och Thailand ingår även i de äldre Obegränsad Snabbare, Snabbast, Plus och Premium"
+  file: src/pages/lander/thailand.astro
+  source: "https://www.tele2.se/support/mobilt/lander-i-och-utanfor-eu"
+  verified: "2027-01"
+- claim: "Hos Tele2 ingår 60 GB surf i Storbritannien i Obegränsad Max (Zon A), och Storbritannien ingår även i de äldre Obegränsad Snabbare, Snabbast, Plus och Premium"
+  file: src/pages/lander/storbritannien.astro
+  source: "https://www.tele2.se/support/mobilt/lander-i-och-utanfor-eu"
+  verified: "2027-01"
 
 # --- verktyg ---
 # Granskningsbara påståenden i verktygssidorna.
