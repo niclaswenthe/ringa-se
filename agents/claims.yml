@@ -519,11 +519,11 @@
 - claim: "Hallon, Comviq och Tre publicerar inte sina EU-tak utan hänvisar kunden till inloggat läge respektive abonnemangets allmänna villkor"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/support/utomlands/eu-roaming"
-  verified: "2026-12"
-- claim: "Hallons överförbrukningspris när EU-gränsen passeras är cirka 0,0143 kr per megabyte"
+  verified: "2027-01"
+- claim: "Hallons överförbrukningspris när EU-gränsen passeras är cirka 0,0104 kr per megabyte (omkring ett öre)"
   file: src/pages/guider/basta-abonnemang-resa.astro
   source: "https://www.hallon.se/support/utomlands/eu-roaming"
-  verified: "2026-12"
+  verified: "2027-01"
 
 # --- ringa-till-utlandet (ny sida 2026-09) ---
 - claim: "Samtal från Sverige till ett annat EU/EES-land får kosta högst 19 eurocent per minut exklusive moms, och sms högst 6 eurocent – EU-reglerat tak som gäller automatiskt sedan 15 maj 2019"
